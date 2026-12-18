@@ -40,8 +40,9 @@ export const AuthProvider = ({ children }) => {
         }
     };
 
-    const register = async (email, password) => {
+    const register = async (formData) => {
         try {
+            const { email, password } = formData;
             const response = await authAPI.register({ email, password });
             const { token, user } = response.data.data;
 

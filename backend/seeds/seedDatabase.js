@@ -22,10 +22,10 @@ connectDB();
 
 const seedDatabase = async () => {
     try {
-        console.log('\n🌱 Starting database seeding...\n');
+        console.log('\nStarting database seeding...\n');
 
         // Clear existing data
-        console.log('📦  Clearing existing data...');
+        console.log('Clearing existing data...');
         await QuizQuestion.deleteMany({});
         await Course.deleteMany({});
         await Career.deleteMany({});
@@ -34,12 +34,12 @@ const seedDatabase = async () => {
         console.log('✓ Existing data cleared\n');
 
         // Seed Quiz Questions
-        console.log('📝 Seeding quiz questions...');
+        console.log('Seeding quiz questions...');
         const quizQuestions = await QuizQuestion.insertMany(quizQuestionsData);
         console.log(`✓ ${quizQuestions.length} quiz questions seeded\n`);
 
         // Seed Courses
-        console.log('📚 Seeding courses...');
+        console.log('Seeding courses...');
         const courses = await Course.insertMany(coursesData);
         console.log(`✓ ${courses.length} courses seeded\n`);
 
@@ -50,7 +50,7 @@ const seedDatabase = async () => {
         });
 
         // Seed Careers with course references
-        console.log('💼 Seeding careers...');
+        console.log('Seeding careers...');
         const careersWithRefs = careersData.map(career => {
             const relatedCourses = [];
 
@@ -94,7 +94,7 @@ const seedDatabase = async () => {
         console.log(`✓ ${careers.length} careers seeded\n`);
 
         // Update courses with career references
-        console.log('🔗 Linking courses to careers...');
+        console.log('Linking courses to careers...');
         for (const career of careers) {
             for (const courseId of career.relatedCourses) {
                 await Course.findByIdAndUpdate(
@@ -106,7 +106,7 @@ const seedDatabase = async () => {
         console.log('✓ Courses linked to careers\n');
 
         // Seed Colleges with course references
-        console.log('🏫 Seeding colleges...');
+        console.log('Seeding colleges...');
         const collegesWithCourses = collegesData.map(college => {
             const coursesOffered = [];
 
@@ -136,12 +136,12 @@ const seedDatabase = async () => {
         console.log(`✓ ${colleges.length} colleges seeded\n`);
 
         // Seed Timeline events
-        console.log('📅 Seeding timeline events...');
+        console.log('Seeding timeline events...');
         const timeline = await Timeline.insertMany(timelineData);
         console.log(`✓ ${timeline.length} timeline events seeded\n`);
 
         // Create default admin user
-        console.log('👤 Creating default admin user...');
+        console.log('Creating default admin user...');
         const adminExists = await User.findOne({ email: 'admin@career-guide.com' });
 
         if (!adminExists) {
@@ -157,7 +157,7 @@ const seedDatabase = async () => {
             console.log('✓ Admin user already exists\n');
         }
 
-        console.log('✅ Database seeding completed successfully!\n');
+        console.log('Database seeding completed successfully!\n');
         console.log('Summary:');
         console.log(`   - ${quizQuestions.length} Quiz Questions`);
         console.log(`   - ${courses.length} Courses`);

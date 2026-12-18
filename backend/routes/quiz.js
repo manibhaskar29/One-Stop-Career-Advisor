@@ -39,15 +39,15 @@ router.post('/analyze', async (req, res) => {
             });
         }
 
-        console.log(`🤖 Analyzing quiz for ${studentType} student...`);
+        console.log(`Analyzing quiz for ${studentType} student...`);
 
         // Generate AI recommendations
         let recommendations;
         try {
             recommendations = await generateAIRecommendations(answers, studentType);
-            console.log('✅ AI recommendations generated successfully');
+            console.log('AI recommendations generated successfully');
         } catch (aiError) {
-            console.error('⚠️ AI service failed, using fallback:', aiError.message);
+            console.error('AI service failed, using fallback:', aiError.message);
             recommendations = getFallbackRecommendations(answers, studentType);
             recommendations.usedFallback = true;
         }
@@ -59,7 +59,7 @@ router.post('/analyze', async (req, res) => {
         });
 
     } catch (error) {
-        console.error('❌ Quiz analysis error:', error);
+        console.error('Quiz analysis error:', error);
         res.status(500).json({
             success: false,
             error: 'Failed to analyze quiz responses',

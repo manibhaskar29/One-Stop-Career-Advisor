@@ -100,7 +100,7 @@ const AdminDashboard = () => {
 
             <Container maxWidth="lg" sx={{ mt: 4, mb: 4 }}>
                 <Typography variant="h4" fontWeight={700} gutterBottom>
-                    Welcome, Admin! 👨‍💼
+                    Welcome, Admin!
                 </Typography>
                 <Typography variant="body1" color="text.secondary" sx={{ mb: 4 }}>
                     Manage users, content, and monitor platform activity

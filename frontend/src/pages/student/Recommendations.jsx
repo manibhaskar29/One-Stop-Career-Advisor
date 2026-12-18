@@ -15,8 +15,6 @@ import {
     Button,
     LinearProgress,
     Avatar,
-    ToggleButtonGroup,
-    ToggleButton,
     Accordion,
     AccordionSummary,
     AccordionDetails,
@@ -28,8 +26,6 @@ import {
     Work,
     TrendingUp,
     AttachMoney,
-    ViewList,
-    ViewModule,
     ExpandMore,
     School,
     Business,
@@ -239,7 +235,6 @@ const careersAfter12th = [
 
 const Recommendations = () => {
     const navigate = useNavigate();
-    const [viewMode, setViewMode] = useState('grid');
     const [studentType, setStudentType] = useState('');
     const [careersData, setCareersData] = useState([]);
 
@@ -385,16 +380,16 @@ const Recommendations = () => {
                         </Typography>
                         <Stack spacing={2}>
                             <Typography variant="body1">
-                                ✅ Explore colleges and institutions that offer courses for your chosen career
+                                - Explore colleges and institutions that offer courses for your chosen career
                             </Typography>
                             <Typography variant="body1">
-                                ✅ Research entrance exams required for your target courses
+                                - Research entrance exams required for your target courses
                             </Typography>
                             <Typography variant="body1">
-                                ✅ Connect with professionals in your field of interest
+                                - Connect with professionals in your field of interest
                             </Typography>
                             <Typography variant="body1">
-                                ✅ Start building relevant skills through online courses or certifications
+                                - Start building relevant skills through online courses or certifications
                             </Typography>
                         </Stack>
                         <Button

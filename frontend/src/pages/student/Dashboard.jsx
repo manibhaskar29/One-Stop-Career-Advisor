@@ -105,7 +105,7 @@ const StudentDashboard = () => {
                 {/* Welcome Section */}
                 <Box sx={{ mb: 4 }}>
                     <Typography variant="h4" fontWeight={700} gutterBottom>
-                        Welcome back, {user?.name?.split(' ')[0]}! 🎓
+                        Welcome back, {user?.name?.split(' ')[0]}!
                     </Typography>
                     <Typography variant="body1" color="text.secondary">
                         Continue your career journey and explore new opportunities

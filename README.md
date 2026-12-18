@@ -1,4 +1,4 @@
-# 🎓 One Stop Career Guide
+# One Stop Career Guide
 
 A comprehensive **MERN stack** web application that provides personalized career and education guidance for students after Class 10 and Class 12. The platform uses an AI-powered aptitude assessment to recommend streams, courses, careers, and colleges based on students' interests, skills, and academic background.
 
@@ -7,7 +7,7 @@ A comprehensive **MERN stack** web application that provides personalized career
 
 ---
 
-## 📋 Table of Contents
+## Table of Contents
 
 - [Features](#features)
 - [Tech Stack](#tech-stack)
@@ -23,36 +23,36 @@ A comprehensive **MERN stack** web application that provides personalized career
 
 ---
 
-## ✨ Features
+## Features
 
 ### For Students
 
-- **🎯 Aptitude Assessment**: Take a comprehensive 30-question quiz with weighted scoring across multiple categories
-- **🎓 Personalized Recommendations**: 
+- **Aptitude Assessment**: Take a comprehensive 30-question quiz with weighted scoring across multiple categories
+- **Personalized Recommendations**: 
   - Recommended academic streams (Science, Commerce, Arts, Vocational)
   - Matching courses based on eligibility and interests
   - Career paths with salary ranges and skill requirements
   - Nearby government colleges offering relevant courses
-- **🏫 College Directory**: Browse 100+ government colleges with advanced filtering by location, facilities, and courses
-- **📅 Timeline Tracker**: Never miss important deadlines for admissions, scholarships, and entrance exams
-- **👤 Profile Management**: Manage academic information, interests, and preferences
+- **College Directory**: Browse 100+ government colleges with advanced filtering by location, facilities, and courses
+- **Timeline Tracker**: Never miss important deadlines for admissions, scholarships, and entrance exams
+- **Profile Management**: Manage academic information, interests, and preferences
 
 ### For Administrators
 
-- **📊 Analytics Dashboard**: View platform statistics and user engagement metrics
-- **🛠️ Content Management**: CRUD operations for courses, careers, colleges, and timeline events
-- **📈 Quiz Analytics**: Track user responses and recommendation patterns
+- **Analytics Dashboard**: View platform statistics and user engagement metrics
+- **Content Management**: CRUD operations for courses, careers, colleges, and timeline events
+- **Quiz Analytics**: Track user responses and recommendation patterns
 
 ### General Features
 
-- **🔐 Secure Authentication**: JWT-based authentication with role-based access control
-- **📱 Responsive Design**: Mobile-first design that works seamlessly across all devices
-- **🎨 Modern UI**: Clean, intuitive interface with Tailwind CSS
-- **⚡ Fast Performance**: Optimized for speed with React and Vite
+- **Secure Authentication**: JWT-based authentication with role-based access control
+- **Responsive Design**: Mobile-first design that works seamlessly across all devices
+- **Modern UI**: Clean, intuitive interface with Tailwind CSS
+- **Fast Performance**: Optimized for speed with React and Vite
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 ### Frontend
 - **React 18+** - UI library
@@ -72,13 +72,13 @@ A comprehensive **MERN stack** web application that provides personalized career
 
 ---
 
-## 📸 Screenshots
+## Screenshots
 
 > *Screenshots will be added here*
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 One-Stop-Career-Guide/
@@ -127,7 +127,7 @@ One-Stop-Career-Guide/
 
 ---
 
-## 🚀 Installation
+## Installation
 
 ### Prerequisites
 
@@ -191,7 +191,7 @@ The frontend will be running at `http://localhost:5173`
 
 ---
 
-## 💡 Usage
+## Usage
 
 ### Testing the Application
 
@@ -232,7 +232,7 @@ Use these credentials to access the admin dashboard and view analytics.
 
 ---
 
-## 📚 API Documentation
+## API Documentation
 
 ### Base URL
 ```
@@ -251,28 +251,28 @@ http://localhost:5000/api
 
 | Method | Endpoint | Description | Auth Required |
 |--------|----------|-------------|---------------|
-| POST | `/profile` | Create profile | ✅ |
-| GET | `/profile` | Get user profile | ✅ |
-| PUT | `/profile` | Update profile | ✅ |
-| GET | `/quiz/questions` | Get quiz questions | ✅ |
-| POST | `/quiz/submit` | Submit quiz responses | ✅ |
-| GET | `/quiz/results` | Get quiz results | ✅ |
-| GET | `/recommendations` | Get all recommendations | ✅ |
-| GET | `/colleges` | Get all colleges | ✅ |
-| GET | `/timeline/upcoming` | Get upcoming events | ✅ |
+| POST | `/profile` | Create profile | Yes |
+| GET | `/profile` | Get user profile | Yes |
+| PUT | `/profile` | Update profile | Yes |
+| GET | `/quiz/questions` | Get quiz questions | Yes |
+| POST | `/quiz/submit` | Submit quiz responses | Yes |
+| GET | `/quiz/results` | Get quiz results | Yes |
+| GET | `/recommendations` | Get all recommendations | Yes |
+| GET | `/colleges` | Get all colleges | Yes |
+| GET | `/timeline/upcoming` | Get upcoming events | Yes |
 
 ### Admin Endpoints
 
 | Method | Endpoint | Description | Auth Required |
 |--------|----------|-------------|---------------|
-| GET | `/admin/analytics` | Get platform analytics | ✅ Admin |
-| GET | `/admin/quiz-stats` | Get quiz statistics | ✅ Admin |
+| GET | `/admin/analytics` | Get platform analytics | Yes (Admin) |
+| GET | `/admin/quiz-stats` | Get quiz statistics | Yes (Admin) |
 
 For detailed API documentation, see [backend/README.md](./backend/README.md)
 
 ---
 
-## 🌐 Deployment
+## Deployment
 
 ### Backend Deployment (Render)
 
@@ -303,7 +303,7 @@ For detailed API documentation, see [backend/README.md](./backend/README.md)
 
 ---
 
-## 📊 Database Seed Data
+## Database Seed Data
 
 The application comes with comprehensive seed data:
 
@@ -322,7 +322,7 @@ npm run seed
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
 Contributions are welcome! Please follow these steps:
 
@@ -334,28 +334,28 @@ Contributions are welcome! Please follow these steps:
 
 ---
 
-## 📝 License
+## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
 ---
 
-## 👥 Team
+## Team
 
 - **Developer**: Kenguva Manibhaskar
 - **GitHub**: [@manibhaskar29](https://github.com/manibhaskar29)
 
 ---
 
-## 🙏 Acknowledgments
+## Acknowledgments
 
 - Thanks to all the open-source libraries and frameworks used in this project
 - Inspired by the need for accessible career guidance for students
-- Built with ❤️ for students across India
+- Built for students across India
 
 ---
 
-## 📧 Contact
+## Contact
 
 For questions or support, please reach out:
 
@@ -364,7 +364,7 @@ For questions or support, please reach out:
 
 ---
 
-## 🎯 Future Enhancements
+## Future Enhancements
 
 - [ ] Email notifications for upcoming deadlines
 - [ ] PDF report generation for recommendations
@@ -379,8 +379,8 @@ For questions or support, please reach out:
 
 <div align="center">
 
-**⭐ Star this repository if you found it helpful!**
+**Star this repository if you found it helpful!**
 
-Made with ❤️ by [Kenguva Manibhaskar](https://github.com/manibhaskar29)
+Made by [Kenguva Manibhaskar](https://github.com/manibhaskar29)
 
 </div>

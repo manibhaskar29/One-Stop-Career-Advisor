@@ -8,7 +8,6 @@ import {
     CardContent,
     Typography,
     Button,
-    RadioGroup,
     FormControlLabel,
     Radio,
     LinearProgress,
@@ -20,9 +19,8 @@ import {
     Stepper,
     Step,
     StepLabel,
-    FormControl,
-    RadioGroup as MuiRadioGroup,
     CircularProgress,
+    Alert,
 } from '@mui/material';
 import {
     ArrowBack,
@@ -172,7 +170,7 @@ const TakeQuiz = () => {
         setAnalysisError('');
 
         try {
-            console.log('📊 Sending quiz data to AI for analysis...');
+            console.log('Sending quiz data to AI for analysis...');
 
             // Call backend AI analysis API
             const response = await quizAPI.analyze({
@@ -181,7 +179,7 @@ const TakeQuiz = () => {
             });
 
             if (response.data.success) {
-                console.log('✅ AI analysis complete!');
+                console.log('AI analysis complete!');
 
                 // Save everything to localStorage
                 localStorage.setItem('quizAnswers', JSON.stringify(answers));
@@ -193,7 +191,7 @@ const TakeQuiz = () => {
                 throw new Error(response.data.error || 'Analysis failed');
             }
         } catch (error) {
-            console.error('❌ AI analysis error:', error);
+            console.error('AI analysis error:', error);
             setAnalysisError(error.response?.data?.message || error.message || 'Failed to analyze quiz. Please try again.');
 
             // Save basic data and continue anyway

@@ -68,7 +68,7 @@ const profileSchema = new mongoose.Schema({
 });
 
 // Index for faster queries
-profileSchema.index({ userId: 1 });
+// Note: userId index is already created by `unique: true` above
 profileSchema.index({ 'location.district': 1 });
 profileSchema.index({ 'location.state': 1 });
 

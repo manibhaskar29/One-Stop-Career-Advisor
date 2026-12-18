@@ -1,9 +1,9 @@
 # Google Gemini AI Setup Guide
 
-## 🎯 Getting Your Free API Key
+## Getting Your Free API Key
 
 1. **Visit Google AI Studio**
-   - Go to: https://makersuite.google.com/app/apikey
+   - Go to: https://aistudio.google.com/api-keys
    - Sign in with your Google account
 
 2. **Create API Key**
@@ -19,7 +19,7 @@
      ```
    - Replace `your-api-key-here` with your actual API key
 
-## 🚀 Testing the AI Integration
+## Testing the AI Integration
 
 ### Step 1: Restart Backend Server
 ```bash
@@ -51,7 +51,7 @@ You should see:
 6. Watch the AI analysis screen!
 7. View personalized recommendations
 
-## 📊 What the AI Does
+## What the AI Does
 
 1. **Calculates Category Scores**
    - Maps your 22 answers to 6 career categories
@@ -73,7 +73,7 @@ You should see:
    - Overall profile summary
    - Category scores breakdown
 
-## 🔧 Troubleshooting
+## Troubleshooting
 
 **If `geminiConfigured: false`:**
 - Check if GEMINI_API_KEY is in .env file
@@ -91,14 +91,14 @@ You should see:
 - Verify backend is running on port 5000
 - Check CORS settings if needed
 
-## 💰 Free Tier Limits
+## Free Tier Limits
 
 - **60 requests per minute** (very generous!)
 - **1,500 requests per day**
 - Perfect for development and testing
 - Upgrade to paid only if you scale to production
 
-## 🎓 Interview Talking Points
+## Interview Talking Points
 
 *"I implemented a hybrid AI recommendation engine that combines rule-based scoring for efficiency with Google Gemini API for personalized insights. The system maps 22 assessment questions to 6 career categories using a weighted algorithm, then leverages generative AI to provide contextual reasoning and actionable career guidance."*
 
