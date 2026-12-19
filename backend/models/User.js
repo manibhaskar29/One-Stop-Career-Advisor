@@ -30,9 +30,9 @@ const userSchema = new mongoose.Schema({
 });
 
 // Encrypt password before saving
-userSchema.pre('save', async function (next) {
+userSchema.pre('save', async function () {
     if (!this.isModified('password')) {
-        next();
+        return;
     }
     const salt = await bcrypt.genSalt(10);
     this.password = await bcrypt.hash(this.password, salt);
@@ -45,10 +45,15 @@ userSchema.methods.matchPassword = async function (enteredPassword) {
 
 // Generate JWT token
 userSchema.methods.getSignedJwtToken = function () {
+    const rawExpire = (process.env.JWT_EXPIRE || process.env.JWT_EXPIRES_IN || '7d')
+        .trim()
+        .replace(/^['"]|['"]$/g, '');
+    const expiresIn = /^\d+$/.test(rawExpire) ? Number(rawExpire) : (rawExpire || '7d');
+
     return jwt.sign(
         { id: this._id, role: this.role },
         process.env.JWT_SECRET,
-        { expiresIn: process.env.JWT_EXPIRE }
+        { expiresIn }
     );
 };
 

@@ -31,17 +31,17 @@ const seedDatabase = async () => {
         await Career.deleteMany({});
         await College.deleteMany({});
         await Timeline.deleteMany({});
-        console.log('✓ Existing data cleared\n');
+        console.log('Existing data cleared\n');
 
         // Seed Quiz Questions
         console.log('Seeding quiz questions...');
         const quizQuestions = await QuizQuestion.insertMany(quizQuestionsData);
-        console.log(`✓ ${quizQuestions.length} quiz questions seeded\n`);
+        console.log(`${quizQuestions.length} quiz questions seeded\n`);
 
         // Seed Courses
         console.log('Seeding courses...');
         const courses = await Course.insertMany(coursesData);
-        console.log(`✓ ${courses.length} courses seeded\n`);
+        console.log(`${courses.length} courses seeded\n`);
 
         // Create a mapping of course names to IDs for career linking
         const courseMap = {};

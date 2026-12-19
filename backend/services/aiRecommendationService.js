@@ -1,7 +1,64 @@
 import { GoogleGenerativeAI } from '@google/generative-ai';
 
-// Initialize Gemini AI
-const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
+let cachedModelName = null;
+
+const FALLBACK_FLASH_MODELS = [
+    'gemini-2.5-flash',
+    'gemini-3.8-flash',
+    'gemini-3.5-flash',
+    'gemini-2.0-flash',
+];
+
+/**
+ * Discover active Gemini text Flash models available for this API key
+ */
+const getCandidateModels = async (apiKey) => {
+    if (process.env.GEMINI_MODEL?.trim()) {
+        return [process.env.GEMINI_MODEL.trim()];
+    }
+
+    const candidates = [];
+    if (cachedModelName) {
+        candidates.push(cachedModelName);
+    }
+
+    try {
+        const res = await fetch(
+            `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`,
+            { signal: AbortSignal.timeout(5000) }
+        );
+        if (res.ok) {
+            const data = await res.json();
+            const discovered = (data.models || [])
+                .filter((m) =>
+                    m.supportedGenerationMethods?.includes('generateContent') &&
+                    /^models\/gemini-/.test(m.name) &&
+                    !/image|tts|audio|video|robotics|computer-use|embedding|aqa|vision/i.test(m.name)
+                )
+                .map((m) => m.name.replace(/^models\//, ''));
+
+            // Prefer standard flash models (newest version first), then flash-lite/preview, then other gemini models
+            discovered.sort((a, b) => {
+                const score = (name) => {
+                    if (/^gemini-[\d.]+-flash$/.test(name)) return 3;
+                    if (name.includes('flash') && !name.includes('preview') && !name.includes('exp')) return 2;
+                    if (name.includes('flash')) return 1;
+                    return 0;
+                };
+                const diff = score(b) - score(a);
+                if (diff !== 0) return diff;
+                return b.localeCompare(a, undefined, { numeric: true });
+            });
+
+            candidates.push(...discovered);
+        }
+    } catch {
+        // Ignore discovery network errors and rely on fallback list
+    }
+
+    candidates.push(...FALLBACK_FLASH_MODELS);
+    return [...new Set(candidates)];
+};
 
 /**
  * Calculate category scores from quiz answers
@@ -212,12 +269,40 @@ Provide personalized career recommendations in JSON format:
 
 Provide exactly ${studentType === 'after-10th' ? '5' : '7'} career recommendations, ordered by match score. Be specific to Indian education system and job market.`;
 
-        // Step 4: Call Gemini AI
-        const model = genAI.getGenerativeModel({ model: 'gemini-1.5-flash' });
+        // Step 4: Call Gemini AI (auto-resolving an active supported model)
+        const apiKey = process.env.GEMINI_API_KEY?.trim();
+        if (!apiKey) {
+            throw new Error('GEMINI_API_KEY is not configured');
+        }
+        const genAI = new GoogleGenerativeAI(apiKey);
+        const candidateModels = await getCandidateModels(apiKey);
 
-        const result = await model.generateContent(prompt);
-        const response = await result.response;
-        const text = response.text();
+        let text = '';
+        let lastError = null;
+        for (const modelName of candidateModels) {
+            try {
+                const model = genAI.getGenerativeModel({ model: modelName });
+                const result = await model.generateContent(prompt);
+                const response = await result.response;
+                text = response.text();
+                cachedModelName = modelName;
+                console.log(`Gemini response generated using model: ${modelName}`);
+                break;
+            } catch (err) {
+                lastError = err;
+                const isModelNotFound = err.status === 404 || /not found|not supported/i.test(err.message);
+                if (!isModelNotFound) {
+                    throw err;
+                }
+                if (cachedModelName === modelName) {
+                    cachedModelName = null;
+                }
+            }
+        }
+
+        if (!text) {
+            throw lastError || new Error('No supported Gemini model succeeded');
+        }
 
         // Step 5: Parse JSON response
         // Remove markdown code blocks if present

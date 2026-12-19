@@ -1,5 +1,13 @@
 # **One Stop Career Advisor: Complete SDE Interview Preparation**
+Recommendation Engine Approach The recommendation engine will use a rule-based weighted scoring system rather than machine learning. The algorithm will:
 
+Analyze quiz scores across different categories (logical reasoning, subject inclination, personality, career interests)
+Match student profile data (class, interests, location, subjects)
+Calculate compatibility scores for streams, degrees, and careers
+Filter colleges by location and recommended courses
+This approach is modular and can be enhanced with ML in the future.
+
+> I chose this hybrid approach because relying only on an LLM can produce inconsistent recommendations, whereas rule-based scoring alone may not provide detailed personalized explanations.
 
 ## **Before the questions: understand how to present your Antigravity usage**
 
@@ -105,7 +113,7 @@ This is the most interesting technical part of your project. Spend extra time un
 
 > "The hybrid evaluation framework combines two approaches: deterministic scoring and generative AI.
 >
-> The deterministic scoring layer evaluates student responses using predefined weights and calculates scores for different academic streams and career categories.
+> The deterministic scoring layer evaluates student responses using predefined weights and calculates scores for different academic **streams and career categories.**
 >
 > These scores provide a consistent and structured evaluation.
 >

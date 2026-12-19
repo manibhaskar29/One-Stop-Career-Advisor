@@ -186,6 +186,7 @@ const TakeQuiz = () => {
                 localStorage.setItem('studentType', studentType);
                 localStorage.setItem('aiRecommendations', JSON.stringify(response.data.data));
 
+                setAnalyzingQuiz(false);
                 setCompleted(true);
             } else {
                 throw new Error(response.data.error || 'Analysis failed');
