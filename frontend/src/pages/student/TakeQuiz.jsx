@@ -2,34 +2,15 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { quizAPI } from '../../services/api';
 import {
-    Box,
-    Container,
-    Card,
-    CardContent,
-    Typography,
-    Button,
-    FormControlLabel,
-    Radio,
-    LinearProgress,
-    Stack,
-    AppBar,
-    Toolbar,
-    IconButton,
-    Chip,
-    Stepper,
-    Step,
-    StepLabel,
-    CircularProgress,
-    Alert,
-} from '@mui/material';
-import {
-    ArrowBack,
-    Quiz as QuizIcon,
-    CheckCircle,
-    NavigateNext,
-    School,
-    AutoAwesome,
-} from '@mui/icons-material';
+    ArrowLeft,
+    ClipboardList,
+    CheckCircle2,
+    ChevronRight,
+    GraduationCap,
+    Sparkles,
+    Check,
+    AlertCircle,
+} from 'lucide-react';
 
 const studentTypeQuestions = [
     {
@@ -237,136 +218,131 @@ const TakeQuiz = () => {
     // Student Type Selection Screen
     if (showTypeSelection) {
         return (
-            <Box sx={{ minHeight: '100vh', bgcolor: 'background.default' }}>
-                <AppBar position="static">
-                    <Toolbar>
-                        <IconButton color="inherit" onClick={() => navigate('/student/dashboard')}>
-                            <ArrowBack />
-                        </IconButton>
-                        <QuizIcon sx={{ ml: 2, mr: 2 }} />
-                        <Typography variant="h6" fontWeight={700}>
-                            Career Assessment Quiz
-                        </Typography>
-                    </Toolbar>
-                </AppBar>
+            <div className="min-h-screen bg-gray-50 text-gray-900">
+                <header className="bg-blue-600 text-white shadow-sm">
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center gap-4">
+                        <button
+                            type="button"
+                            onClick={() => navigate('/student/dashboard')}
+                            className="p-2 rounded-full hover:bg-blue-700 transition cursor-pointer"
+                            aria-label="Back to dashboard"
+                        >
+                            <ArrowLeft className="w-5 h-5" />
+                        </button>
+                        <ClipboardList className="w-6 h-6" />
+                        <h1 className="text-lg sm:text-xl font-bold">Career Assessment Quiz</h1>
+                    </div>
+                </header>
 
-                <Container maxWidth="md" sx={{ mt: 8 }}>
-                    <Card>
-                        <CardContent sx={{ p: 6, textAlign: 'center' }}>
-                            <School sx={{ fontSize: 80, color: 'primary.main', mb: 3 }} />
-                            <Typography variant="h4" fontWeight={700} gutterBottom>
-                                Welcome to Career Assessment
-                            </Typography>
-                            <Typography variant="body1" color="text.secondary" sx={{ mb: 6 }}>
-                                Select your current education level to get personalized career recommendations
-                            </Typography>
+                <main className="max-w-3xl mx-auto px-4 sm:px-6 py-12">
+                    <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 sm:p-12 text-center">
+                        <GraduationCap className="w-20 h-20 text-blue-600 mx-auto mb-6" />
+                        <h2 className="text-3xl font-bold text-gray-900 mb-3">
+                            Welcome to Career Assessment
+                        </h2>
+                        <p className="text-gray-600 mb-10">
+                            Select your current education level to get personalized career recommendations
+                        </p>
 
-                            <Stack spacing={3}>
-                                {studentTypeQuestions[0].options.map((option) => (
-                                    <Card
-                                        key={option.value}
-                                        variant="outlined"
-                                        sx={{
-                                            cursor: 'pointer',
-                                            transition: 'all 0.3s ease',
-                                            '&:hover': {
-                                                borderColor: 'primary.main',
-                                                bgcolor: 'primary.50',
-                                                transform: 'scale(1.02)',
-                                            },
-                                        }}
-                                        onClick={() => handleStudentTypeSelect(option.value)}
-                                    >
-                                        <CardContent sx={{ p: 4 }}>
-                                            <Typography variant="h5" fontWeight={600} gutterBottom color="primary">
-                                                {option.label}
-                                            </Typography>
-                                            <Typography variant="body2" color="text.secondary">
-                                                {option.description}
-                                            </Typography>
-                                        </CardContent>
-                                    </Card>
-                                ))}
-                            </Stack>
-                        </CardContent>
-                    </Card>
-                </Container>
-            </Box>
+                        <div className="space-y-4">
+                            {studentTypeQuestions[0].options.map((option) => (
+                                <button
+                                    key={option.value}
+                                    type="button"
+                                    onClick={() => handleStudentTypeSelect(option.value)}
+                                    className="w-full text-center p-6 sm:p-8 rounded-2xl border border-gray-200 hover:border-blue-600 hover:bg-blue-50/70 transition-all duration-200 hover:scale-[1.01] cursor-pointer"
+                                >
+                                    <p className="text-2xl font-semibold text-blue-600 mb-1">
+                                        {option.label}
+                                    </p>
+                                    <p className="text-sm text-gray-600">
+                                        {option.description}
+                                    </p>
+                                </button>
+                            ))}
+                        </div>
+                    </div>
+                </main>
+            </div>
         );
     }
 
     // AI Analysis Loading Screen
     if (analyzingQuiz) {
         return (
-            <Box sx={{ minHeight: '100vh', bgcolor: 'background.default' }}>
-                <AppBar position="static">
-                    <Toolbar>
-                        <AutoAwesome sx={{ mr: 2 }} />
-                        <Typography variant="h6" fontWeight={700}>
-                            AI Career Analysis
-                        </Typography>
-                    </Toolbar>
-                </AppBar>
+            <div className="min-h-screen bg-gray-50 text-gray-900">
+                <header className="bg-blue-600 text-white shadow-sm">
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center gap-3">
+                        <Sparkles className="w-6 h-6" />
+                        <h1 className="text-lg sm:text-xl font-bold">AI Career Analysis</h1>
+                    </div>
+                </header>
 
-                <Container maxWidth="md" sx={{ mt: 8, textAlign: 'center' }}>
-                    <CircularProgress size={80} sx={{ mb: 4, color: 'primary.main' }} />
-                    <Typography variant="h4" fontWeight={700} gutterBottom>
+                <main className="max-w-3xl mx-auto px-4 sm:px-6 py-16 text-center">
+                    <div className="w-20 h-20 mx-auto mb-8 rounded-full border-4 border-blue-200 border-t-blue-600 animate-spin" />
+                    <h2 className="text-3xl font-bold text-gray-900 mb-3">
                         Analyzing Your Responses...
-                    </Typography>
-                    <Typography variant="h6" color="text.secondary" sx={{ mb: 4 }}>
+                    </h2>
+                    <p className="text-lg text-gray-600 mb-8">
                         Our AI is generating personalized career recommendations based on your:
-                    </Typography>
-                    <Stack spacing={2} sx={{ maxWidth: 600, mx: 'auto', mb: 4 }}>
-                        <Chip label="✓ Academic Strengths" color="success" />
-                        <Chip label="✓ Personal Interests" color="success" />
-                        <Chip label="✓ Work Style Preferences" color="success" />
-                        <Chip label="✓ Career Constraints" color="success" />
-                        <Chip label="✓ Behavioral Patterns" color="success" />
-                    </Stack>
-                    <Typography variant="body1" color="text.secondary">
-                        This may take a few seconds...
-                    </Typography>
+                    </p>
+                    <div className="max-w-xl mx-auto space-y-3 mb-8">
+                        {[
+                            'Academic Strengths',
+                            'Personal Interests',
+                            'Work Style Preferences',
+                            'Career Constraints',
+                            'Behavioral Patterns',
+                        ].map((item) => (
+                            <div
+                                key={item}
+                                className="w-full py-2.5 px-4 rounded-full bg-emerald-500 text-white font-medium text-sm shadow-sm"
+                            >
+                                ✓ {item}
+                            </div>
+                        ))}
+                    </div>
+                    <p className="text-gray-500">This may take a few seconds...</p>
 
                     {analysisError && (
-                        <Alert severity="error" sx={{ mt: 3, maxWidth: 600, mx: 'auto' }}>
-                            {analysisError}
-                        </Alert>
+                        <div className="mt-6 max-w-xl mx-auto flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 text-left">
+                            <AlertCircle className="w-5 h-5 shrink-0 mt-0.5 text-red-500" />
+                            <span>{analysisError}</span>
+                        </div>
                     )}
-                </Container>
-            </Box>
+                </main>
+            </div>
         );
     }
 
     // Completion Screen
     if (completed) {
         return (
-            <Box sx={{ minHeight: '100vh', bgcolor: 'background.default' }}>
-                <AppBar position="static">
-                    <Toolbar>
-                        <QuizIcon sx={{ mr: 2 }} />
-                        <Typography variant="h6" fontWeight={700}>
-                            Career Assessment Quiz
-                        </Typography>
-                    </Toolbar>
-                </AppBar>
+            <div className="min-h-screen bg-gray-50 text-gray-900">
+                <header className="bg-blue-600 text-white shadow-sm">
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center gap-3">
+                        <ClipboardList className="w-6 h-6" />
+                        <h1 className="text-lg sm:text-xl font-bold">Career Assessment Quiz</h1>
+                    </div>
+                </header>
 
-                <Container maxWidth="md" sx={{ mt: 8, textAlign: 'center' }}>
-                    <CheckCircle sx={{ fontSize: 100, color: 'success.main', mb: 3 }} />
-                    <Typography variant="h3" fontWeight={700} gutterBottom>
-                        Assessment Completed!</Typography>
-                    <Typography variant="h6" color="text.secondary" sx={{ mb: 4 }}>
-                        Excellent! We've analyzed your responses across all 5 sections to generate personalized career recommendations based on your strengths, interests, and preferences.
-                    </Typography>
-                    <Button
-                        variant="contained"
-                        size="large"
+                <main className="max-w-3xl mx-auto px-4 sm:px-6 py-16 text-center">
+                    <CheckCircle2 className="w-24 h-24 text-emerald-500 mx-auto mb-6" />
+                    <h2 className="text-4xl font-bold text-gray-900 mb-4">
+                        Assessment Completed!
+                    </h2>
+                    <p className="text-lg text-gray-600 mb-8 leading-relaxed">
+                        Excellent! We&apos;ve analyzed your responses across all 5 sections to generate personalized career recommendations based on your strengths, interests, and preferences.
+                    </p>
+                    <button
+                        type="button"
                         onClick={() => navigate('/student/recommendations')}
-                        sx={{ px: 6, py: 2, fontSize: '1.1rem' }}
+                        className="px-10 py-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-lg shadow-lg shadow-blue-600/30 transition cursor-pointer"
                     >
                         View My Career Recommendations
-                    </Button>
-                </Container>
-            </Box>
+                    </button>
+                </main>
+            </div>
         );
     }
 
@@ -374,139 +350,151 @@ const TakeQuiz = () => {
     const currentSectionData = quizQuestions[currentSection];
     const isFirstQuestion = currentSection === 0 && currentQuestionInSection === 0;
     const isSituational = currentSectionData.type === 'situational';
-    const question = isSituational ? getCurrentQuestion() : getCurrentQuestion();
+    const question = getCurrentQuestion();
+    const isLastQuestion =
+        currentSection === quizQuestions.length - 1 &&
+        currentQuestionInSection === currentSectionData.questions.length - 1;
 
     return (
-        <Box sx={{ minHeight: '100vh', bgcolor: 'background.default' }}>
-            <AppBar position="static">
-                <Toolbar>
-                    <IconButton color="inherit" onClick={() => navigate('/student/dashboard')}>
-                        <ArrowBack />
-                    </IconButton>
-                    <QuizIcon sx={{ ml: 2, mr: 2 }} />
-                    <Typography variant="h6" fontWeight={700}>
-                        Career Assessment Quiz
-                    </Typography>
-                </Toolbar>
-            </AppBar>
+        <div className="min-h-screen bg-gray-50 text-gray-900">
+            <header className="bg-blue-600 text-white shadow-sm">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center gap-4">
+                    <button
+                        type="button"
+                        onClick={() => navigate('/student/dashboard')}
+                        className="p-2 rounded-full hover:bg-blue-700 transition cursor-pointer"
+                        aria-label="Back to dashboard"
+                    >
+                        <ArrowLeft className="w-5 h-5" />
+                    </button>
+                    <ClipboardList className="w-6 h-6" />
+                    <h1 className="text-lg sm:text-xl font-bold">Career Assessment Quiz</h1>
+                </div>
+            </header>
 
-            <Container maxWidth="md" sx={{ mt: 4, mb: 4 }}>
+            <main className="max-w-3xl mx-auto px-4 sm:px-6 py-8">
                 {/* Section Stepper */}
-                <Stepper activeStep={currentSection} sx={{ mb: 4 }}>
-                    {quizQuestions.map((section, index) => (
-                        <Step key={index}>
-                            <StepLabel>Section {section.section}</StepLabel>
-                        </Step>
-                    ))}
-                </Stepper>
+                <div className="flex items-center justify-between mb-8">
+                    {quizQuestions.map((section, index) => {
+                        const isDone = index < currentSection;
+                        const isActive = index === currentSection;
+                        return (
+                            <div key={section.section} className="flex-1 flex items-center last:flex-none">
+                                <div className="flex items-center gap-2">
+                                    <div
+                                        className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold ${
+                                            isDone || isActive
+                                                ? 'bg-blue-600 text-white'
+                                                : 'bg-gray-200 text-gray-600'
+                                        }`}
+                                    >
+                                        {isDone ? <Check className="w-4 h-4" /> : index + 1}
+                                    </div>
+                                    <span
+                                        className={`text-xs sm:text-sm hidden sm:inline ${
+                                            isActive ? 'font-semibold text-gray-900' : 'text-gray-500'
+                                        }`}
+                                    >
+                                        Section {section.section}
+                                    </span>
+                                </div>
+                                {index < quizQuestions.length - 1 && (
+                                    <div
+                                        className={`flex-1 h-0.5 mx-2 ${
+                                            index < currentSection ? 'bg-blue-600' : 'bg-gray-200'
+                                        }`}
+                                    />
+                                )}
+                            </div>
+                        );
+                    })}
+                </div>
 
-                <Card>
-                    <CardContent sx={{ p: 4 }}>
-                        <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2 }}>
-                            <Chip
-                                label={`Section ${currentSectionData.section}: ${currentSectionData.sectionTitle}`}
-                                color="primary"
-                                sx={{ fontWeight: 600 }}
-                            />
-                            <Typography variant="body2" color="text.secondary">
-                                Question {getCurrentQuestionNumber()} of {getTotalQuestions()}
-                            </Typography>
-                        </Stack>
+                <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-8">
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <span className="inline-flex items-center px-3.5 py-1 rounded-full text-sm font-semibold bg-blue-600 text-white">
+                            Section {currentSectionData.section}: {currentSectionData.sectionTitle}
+                        </span>
+                        <span className="text-sm text-gray-500">
+                            Question {getCurrentQuestionNumber()} of {getTotalQuestions()}
+                        </span>
+                    </div>
 
-                        <LinearProgress
-                            variant="determinate"
-                            value={progress}
-                            sx={{ mb: 4, height: 8, borderRadius: 4 }}
+                    <div className="w-full h-2 bg-blue-100 rounded-full overflow-hidden mb-8">
+                        <div
+                            className="h-full bg-blue-600 rounded-full transition-all duration-300"
+                            style={{ width: `${progress}%` }}
                         />
+                    </div>
 
-                        <Typography variant="h5" fontWeight={600} gutterBottom sx={{ mb: 4 }}>
-                            {isSituational ? question.question : question}
-                        </Typography>
+                    <h2 className="text-xl sm:text-2xl font-semibold text-gray-900 mb-6">
+                        {isSituational ? question.question : question}
+                    </h2>
 
-                        {isSituational ? (
-                            // Situational MCQ
-                            <Stack spacing={2}>
-                                {question.options.map((option, index) => (
-                                    <Card
+                    {isSituational ? (
+                        <div className="space-y-3">
+                            {question.options.map((option, index) => {
+                                const selected = currentAnswer === option;
+                                return (
+                                    <button
                                         key={index}
-                                        variant="outlined"
-                                        sx={{
-                                            cursor: 'pointer',
-                                            transition: 'all 0.3s ease',
-                                            '&:hover': {
-                                                borderColor: 'primary.main',
-                                                bgcolor: 'primary.50',
-                                            },
-                                            bgcolor: currentAnswer === option ? 'primary.50' : 'transparent',
-                                            borderColor: currentAnswer === option ? 'primary.main' : 'grey.300',
-                                            borderWidth: currentAnswer === option ? 2 : 1,
-                                        }}
+                                        type="button"
                                         onClick={() => handleAnswer(option)}
+                                        className={`w-full text-left px-5 py-4 rounded-xl transition-all cursor-pointer ${
+                                            selected
+                                                ? 'border-2 border-blue-600 bg-blue-50 font-semibold text-gray-900'
+                                                : 'border border-gray-300 hover:border-blue-500 hover:bg-blue-50/50 text-gray-800'
+                                        }`}
                                     >
-                                        <CardContent sx={{ py: 2 }}>
-                                            <Typography variant="body1" fontWeight={currentAnswer === option ? 600 : 400}>
-                                                {option}
-                                            </Typography>
-                                        </CardContent>
-                                    </Card>
-                                ))}
-                            </Stack>
-                        ) : (
-                            // Likert Scale
-                            <Stack spacing={2}>
-                                {scaleOptions.map((option) => (
-                                    <Card
+                                        {option}
+                                    </button>
+                                );
+                            })}
+                        </div>
+                    ) : (
+                        <div className="space-y-3">
+                            {scaleOptions.map((option) => {
+                                const selected = currentAnswer === option.value;
+                                return (
+                                    <button
                                         key={option.value}
-                                        variant="outlined"
-                                        sx={{
-                                            cursor: 'pointer',
-                                            transition: 'all 0.3s ease',
-                                            '&:hover': {
-                                                borderColor: 'primary.main',
-                                                bgcolor: 'primary.50',
-                                            },
-                                            bgcolor: currentAnswer === option.value ? 'primary.50' : 'transparent',
-                                            borderColor: currentAnswer === option.value ? 'primary.main' : 'grey.300',
-                                            borderWidth: currentAnswer === option.value ? 2 : 1,
-                                        }}
+                                        type="button"
                                         onClick={() => handleAnswer(option.value)}
+                                        className={`w-full text-left px-5 py-4 rounded-xl transition-all cursor-pointer ${
+                                            selected
+                                                ? 'border-2 border-blue-600 bg-blue-50 font-semibold text-gray-900'
+                                                : 'border border-gray-300 hover:border-blue-500 hover:bg-blue-50/50 text-gray-800'
+                                        }`}
                                     >
-                                        <CardContent sx={{ py: 2 }}>
-                                            <Typography variant="body1" fontWeight={currentAnswer === option.value ? 600 : 400}>
-                                                {option.label}
-                                            </Typography>
-                                        </CardContent>
-                                    </Card>
-                                ))}
-                            </Stack>
-                        )}
+                                        {option.label}
+                                    </button>
+                                );
+                            })}
+                        </div>
+                    )}
 
-                        <Stack direction="row" spacing={2} justifyContent="space-between" sx={{ mt: 4 }}>
-                            <Button
-                                disabled={isFirstQuestion}
-                                onClick={handleBack}
-                                variant="outlined"
-                                sx={{ px: 4 }}
-                            >
-                                Back
-                            </Button>
-                            <Button
-                                variant="contained"
-                                onClick={handleNext}
-                                disabled={!currentAnswer}
-                                endIcon={<NavigateNext />}
-                                sx={{ px: 4 }}
-                            >
-                                {currentSection === quizQuestions.length - 1 &&
-                                    currentQuestionInSection === currentSectionData.questions.length - 1
-                                    ? 'Finish'
-                                    : 'Next'}
-                            </Button>
-                        </Stack>
-                    </CardContent>
-                </Card>
-            </Container>
-        </Box>
+                    <div className="flex items-center justify-between mt-8">
+                        <button
+                            type="button"
+                            disabled={isFirstQuestion}
+                            onClick={handleBack}
+                            className="px-6 py-2.5 rounded-xl border border-gray-300 text-gray-700 font-medium hover:bg-gray-50 disabled:opacity-40 disabled:pointer-events-none transition cursor-pointer"
+                        >
+                            Back
+                        </button>
+                        <button
+                            type="button"
+                            onClick={handleNext}
+                            disabled={!currentAnswer}
+                            className="inline-flex items-center gap-1.5 px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:bg-gray-300 disabled:text-gray-500 text-white font-semibold transition cursor-pointer"
+                        >
+                            <span>{isLastQuestion ? 'Finish' : 'Next'}</span>
+                            <ChevronRight className="w-4 h-4" />
+                        </button>
+                    </div>
+                </div>
+            </main>
+        </div>
     );
 };
 

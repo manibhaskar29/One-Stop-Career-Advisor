@@ -1,34 +1,15 @@
 import { useState, useEffect } from 'react';
-import { Link as RouterLink, useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import {
-    Box,
-    Container,
-    Card,
-    CardContent,
-    TextField,
-    Button,
-    Typography,
-    Alert,
-    Link,
-    InputAdornment,
-    IconButton,
-    Divider,
-    Stack,
-    Avatar,
-} from '@mui/material';
-import {
-    Email as EmailIcon,
-    Lock as LockIcon,
-    Visibility,
-    VisibilityOff,
-    Login as LoginIcon,
-    Rocket as RocketIcon,
-} from '@mui/icons-material';
-import { motion } from 'framer-motion';
-
-const MotionCard = motion.create(Card);
-const MotionBox = motion.create(Box);
+    Mail,
+    Lock,
+    Eye,
+    EyeOff,
+    LogIn,
+    Rocket,
+    AlertCircle,
+} from 'lucide-react';
 
 const Login = () => {
     const [formData, setFormData] = useState({ email: '', password: '' });
@@ -75,254 +56,124 @@ const Login = () => {
     };
 
     return (
-        <Box
-            sx={{
-                minHeight: '100vh',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                background: 'linear-gradient(135deg, #eff6ff 0%, #ffffff 50%, #faf5ff 100%)',
-                position: 'relative',
-                overflow: 'hidden',
-                py: 4,
-            }}
-        >
-            {/* Animated Background Blobs */}
-            <MotionBox
-                sx={{
-                    position: 'absolute',
-                    top: '10%',
-                    left: '5%',
-                    width: 300,
-                    height: 300,
-                    borderRadius: '50%',
-                    background: 'radial-gradient(circle, rgba(37,99,235,0.15) 0%, rgba(37,99,235,0.05) 70%)',
-                    filter: 'blur(40px)',
-                }}
-                animate={{
-                    x: [0, 30, 0],
-                    y: [0, -50, 0],
-                    scale: [1, 1.1, 1],
-                }}
-                transition={{
-                    duration: 7,
-                    repeat: Infinity,
-                    ease: 'easeInOut',
-                }}
-            />
-            <MotionBox
-                sx={{
-                    position: 'absolute',
-                    top: '25%',
-                    right: '8%',
-                    width: 280,
-                    height: 280,
-                    borderRadius: '50%',
-                    background: 'radial-gradient(circle, rgba(147,51,234,0.15) 0%, rgba(147,51,234,0.05) 70%)',
-                    filter: 'blur(40px)',
-                }}
-                animate={{
-                    x: [0, -25, 0],
-                    y: [0, 40, 0],
-                    scale: [1, 0.95, 1],
-                }}
-                transition={{
-                    duration: 8,
-                    repeat: Infinity,
-                    ease: 'easeInOut',
-                    delay: 1,
-                }}
-            />
+        <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 via-white to-purple-50 relative overflow-hidden py-8 px-4">
+            {/* Background Blobs */}
+            <div className="pointer-events-none absolute top-[10%] left-[5%] w-72 h-72 rounded-full bg-blue-500/15 blur-3xl animate-blob" />
+            <div className="pointer-events-none absolute top-[25%] right-[8%] w-72 h-72 rounded-full bg-purple-500/15 blur-3xl animate-blob animation-delay-2000" />
 
-            <Container maxWidth="sm" sx={{ position: 'relative', zIndex: 10 }}>
+            <div className="relative z-10 w-full max-w-md">
                 {/* Logo & Welcome */}
-                <MotionBox
-                    initial={{ opacity: 0, y: -20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5 }}
-                    sx={{ textAlign: 'center', mb: 4 }}
-                >
-                    <Typography
-                        variant="h3"
-                        component={RouterLink}
+                <div className="text-center mb-8 animate-slideDown">
+                    <Link
                         to="/"
-                        sx={{
-                            fontWeight: 800,
-                            background: 'linear-gradient(135deg, #2563eb 0%, #9333ea 100%)',
-                            backgroundClip: 'text',
-                            WebkitBackgroundClip: 'text',
-                            WebkitTextFillColor: 'transparent',
-                            textDecoration: 'none',
-                            display: 'inline-block',
-                            transition: 'transform 0.3s ease',
-                            '&:hover': {
-                                transform: 'scale(1.05)',
-                            },
-                        }}
+                        className="inline-block text-3xl sm:text-4xl font-extrabold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent transition-transform hover:scale-105"
                     >
                         One Stop Career Guide
-                    </Typography>
-                    <Stack direction="row" spacing={1} justifyContent="center" alignItems="center" sx={{ mt: 1 }}>
-                        <RocketIcon sx={{ color: 'primary.main' }} />
-                        <Typography variant="body1" color="text.secondary">
+                    </Link>
+                    <div className="flex items-center justify-center gap-2 mt-2 text-gray-600">
+                        <Rocket className="w-4 h-4 text-blue-600" />
+                        <span className="text-sm sm:text-base">
                             Welcome back! Let&apos;s continue your journey
-                        </Typography>
-                    </Stack>
-                </MotionBox>
+                        </span>
+                    </div>
+                </div>
 
                 {/* Login Card */}
-                <MotionCard
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: 0.2 }}
-                    sx={{
-                        backdropFilter: 'blur(20px)',
-                        backgroundColor: 'rgba(255, 255, 255, 0.9)',
-                        boxShadow: '0 8px 32px rgba(0, 0, 0, 0.1)',
-                    }}
-                >
-                    <CardContent sx={{ p: 4 }}>
-                        {/* Header Icon */}
-                        <Box sx={{ display: 'flex', justifyContent: 'center', mb: 3 }}>
-                            <Avatar
-                                sx={{
-                                    width: 64,
-                                    height: 64,
-                                    background: 'linear-gradient(135deg, #2563eb 0%, #3b82f6 100%)',
-                                    boxShadow: '0 4px 12px rgba(37, 99, 235, 0.3)',
-                                }}
-                            >
-                                <LoginIcon sx={{ fontSize: 32 }} />
-                            </Avatar>
-                        </Box>
+                <div className="bg-white/90 backdrop-blur-xl rounded-2xl shadow-xl border border-gray-100 p-8 animate-slideUp">
+                    <div className="flex justify-center mb-6">
+                        <div className="w-16 h-16 rounded-full bg-gradient-to-br from-blue-600 to-blue-500 flex items-center justify-center text-white shadow-lg shadow-blue-600/30">
+                            <LogIn className="w-8 h-8" />
+                        </div>
+                    </div>
 
-                        <Typography variant="h4" align="center" gutterBottom fontWeight={700}>
-                            Welcome Back
-                        </Typography>
-                        <Typography variant="body2" align="center" color="text.secondary" sx={{ mb: 3 }}>
-                            Sign in to continue your career journey
-                        </Typography>
+                    <h1 className="text-2xl font-bold text-center text-gray-900 mb-1">
+                        Welcome Back
+                    </h1>
+                    <p className="text-sm text-center text-gray-500 mb-6">
+                        Sign in to continue your career journey
+                    </p>
 
-                        {/* Error Alert */}
-                        {error && (
-                            <MotionBox
-                                initial={{ opacity: 0, x: -20 }}
-                                animate={{ opacity: 1, x: 0 }}
-                                transition={{ duration: 0.3 }}
-                            >
-                                <Alert severity="error" sx={{ mb: 3 }}>
-                                    {error}
-                                </Alert>
-                            </MotionBox>
-                        )}
+                    {error && (
+                        <div className="mb-6 flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                            <AlertCircle className="w-5 h-5 shrink-0 mt-0.5 text-red-500" />
+                            <span>{error}</span>
+                        </div>
+                    )}
 
-                        {/* Login Form */}
-                        <Box component="form" onSubmit={handleSubmit}>
-                            <Stack spacing={3}>
-                                <TextField
-                                    fullWidth
-                                    label="Email Address"
+                    <form onSubmit={handleSubmit} className="space-y-5">
+                        <div>
+                            <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                                Email Address
+                            </label>
+                            <div className="relative">
+                                <Mail className="w-5 h-5 text-blue-600 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                                <input
                                     name="email"
                                     type="email"
                                     value={formData.email}
                                     onChange={handleChange}
                                     required
-                                    InputProps={{
-                                        startAdornment: (
-                                            <InputAdornment position="start">
-                                                <EmailIcon color="primary" />
-                                            </InputAdornment>
-                                        ),
-                                    }}
                                     placeholder="your.email@example.com"
+                                    className="w-full pl-11 pr-4 py-3 rounded-xl border border-gray-300 bg-white text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
                                 />
+                            </div>
+                        </div>
 
-                                <TextField
-                                    fullWidth
-                                    label="Password"
+                        <div>
+                            <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                                Password
+                            </label>
+                            <div className="relative">
+                                <Lock className="w-5 h-5 text-blue-600 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                                <input
                                     name="password"
                                     type={showPassword ? 'text' : 'password'}
                                     value={formData.password}
                                     onChange={handleChange}
                                     required
-                                    InputProps={{
-                                        startAdornment: (
-                                            <InputAdornment position="start">
-                                                <LockIcon color="primary" />
-                                            </InputAdornment>
-                                        ),
-                                        endAdornment: (
-                                            <InputAdornment position="end">
-                                                <IconButton
-                                                    onClick={() => setShowPassword(!showPassword)}
-                                                    edge="end"
-                                                >
-                                                    {showPassword ? <VisibilityOff /> : <Visibility />}
-                                                </IconButton>
-                                            </InputAdornment>
-                                        ),
-                                    }}
                                     placeholder="••••••••"
+                                    className="w-full pl-11 pr-11 py-3 rounded-xl border border-gray-300 bg-white text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
                                 />
-
-                                <Button
-                                    type="submit"
-                                    variant="contained"
-                                    size="large"
-                                    fullWidth
-                                    disabled={loading}
-                                    startIcon={loading ? null : <LoginIcon />}
-                                    sx={{
-                                        py: 1.5,
-                                        fontSize: '1.1rem',
-                                        boxShadow: '0 4px 14px rgba(37, 99, 235, 0.4)',
-                                    }}
+                                <button
+                                    type="button"
+                                    onClick={() => setShowPassword(!showPassword)}
+                                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700"
+                                    aria-label={showPassword ? 'Hide password' : 'Show password'}
                                 >
-                                    {loading ? 'Signing In...' : 'Sign In'}
-                                </Button>
-                            </Stack>
-                        </Box>
+                                    {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                                </button>
+                            </div>
+                        </div>
 
-                        <Box sx={{ mt: 3, textAlign: 'center' }}>
-                            <Typography variant="body2" color="text.secondary">
-                                Don&apos;t have an account?{' '}
-                                <Link component={RouterLink} to="/register" fontWeight={600}>
-                                    Register here
-                                </Link>
-                            </Typography>
-                        </Box>
+                        <button
+                            type="submit"
+                            disabled={loading}
+                            className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 text-white font-semibold text-base shadow-lg shadow-blue-600/30 transition cursor-pointer"
+                        >
+                            {!loading && <LogIn className="w-5 h-5" />}
+                            <span>{loading ? 'Signing In...' : 'Sign In'}</span>
+                        </button>
+                    </form>
 
-
-                    </CardContent>
-                </MotionCard>
+                    <div className="mt-6 text-center text-sm text-gray-600">
+                        Don&apos;t have an account?{' '}
+                        <Link to="/register" className="font-semibold text-blue-600 hover:text-blue-700 hover:underline">
+                            Register here
+                        </Link>
+                    </div>
+                </div>
 
                 {/* Back to Home */}
-                <MotionBox
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ duration: 0.5, delay: 0.4 }}
-                    sx={{ textAlign: 'center', mt: 3 }}
-                >
+                <div className="text-center mt-6">
                     <Link
-                        component={RouterLink}
                         to="/"
-                        sx={{
-                            display: 'inline-flex',
-                            alignItems: 'center',
-                            gap: 1,
-                            fontWeight: 600,
-                            textDecoration: 'none',
-                            '&:hover': {
-                                gap: 1.5,
-                            },
-                            transition: 'gap 0.3s ease',
-                        }}
+                        className="inline-flex items-center gap-1.5 font-semibold text-blue-600 hover:text-blue-700 transition-all hover:gap-2.5"
                     >
                         ← Back to Home
                     </Link>
-                </MotionBox>
-            </Container>
-        </Box>
+                </div>
+            </div>
+        </div>
     );
 };
 

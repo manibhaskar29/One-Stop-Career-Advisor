@@ -1,35 +1,14 @@
 import { useNavigate } from 'react-router-dom';
 import {
-    Box,
-    Container,
-    AppBar,
-    Toolbar,
-    IconButton,
-    Typography,
-    Card,
-    CardContent,
-    Chip,
-    Stack,
-} from '@mui/material';
-import {
-    Timeline as MuiTimeline,
-    TimelineItem,
-    TimelineSeparator,
-    TimelineConnector,
-    TimelineContent,
-    TimelineDot,
-    TimelineOppositeContent,
-} from '@mui/lab';
-import {
-    ArrowBack,
-    Timeline as TimelineIcon,
-    CheckCircle,
-    RadioButtonUnchecked,
-    Assignment,
+    ArrowLeft,
+    CalendarClock,
+    CheckCircle2,
+    Circle,
+    ClipboardCheck,
     School,
-    Work,
-    EmojiEvents,
-} from '@mui/icons-material';
+    Briefcase,
+    Trophy,
+} from 'lucide-react';
 
 const milestones = [
     {
@@ -38,8 +17,8 @@ const milestones = [
         description: 'Fill out your personal information and preferences',
         date: 'Completed',
         status: 'completed',
-        icon: <CheckCircle />,
-        color: 'success',
+        icon: <CheckCircle2 className="w-5 h-5" />,
+        dotBg: 'bg-emerald-500 text-white',
     },
     {
         id: 2,
@@ -47,8 +26,8 @@ const milestones = [
         description: 'Complete the comprehensive career quiz',
         date: 'Completed',
         status: 'completed',
-        icon: <Assignment />,
-        color: 'success',
+        icon: <ClipboardCheck className="w-5 h-5" />,
+        dotBg: 'bg-emerald-500 text-white',
     },
     {
         id: 3,
@@ -56,8 +35,8 @@ const milestones = [
         description: 'Explore personalized career suggestions',
         date: 'In Progress',
         status: 'in-progress',
-        icon: <RadioButtonUnchecked />,
-        color: 'primary',
+        icon: <Circle className="w-5 h-5" />,
+        dotBg: 'bg-blue-600 text-white',
     },
     {
         id: 4,
@@ -65,8 +44,8 @@ const milestones = [
         description: 'Browse and shortlist colleges that match your goals',
         date: 'Upcoming',
         status: 'upcoming',
-        icon: <School />,
-        color: 'grey',
+        icon: <School className="w-5 h-5" />,
+        dotBg: 'bg-gray-400 text-white',
     },
     {
         id: 5,
@@ -74,8 +53,8 @@ const milestones = [
         description: 'Submit applications to your chosen colleges',
         date: 'Upcoming',
         status: 'upcoming',
-        icon: <Work />,
-        color: 'grey',
+        icon: <Briefcase className="w-5 h-5" />,
+        dotBg: 'bg-gray-400 text-white',
     },
     {
         id: 6,
@@ -83,8 +62,8 @@ const milestones = [
         description: 'Begin your path towards your dream career',
         date: 'Future Goal',
         status: 'upcoming',
-        icon: <EmojiEvents />,
-        color: 'grey',
+        icon: <Trophy className="w-5 h-5" />,
+        dotBg: 'bg-gray-400 text-white',
     },
 ];
 
@@ -93,82 +72,104 @@ const Timeline = () => {
 
     const getStatusChip = (status) => {
         const statusConfig = {
-            completed: { label: 'Completed', color: 'success' },
-            'in-progress': { label: 'In Progress', color: 'primary' },
-            upcoming: { label: 'Upcoming', color: 'default' },
+            completed: { label: 'Completed', classes: 'bg-emerald-100 text-emerald-800' },
+            'in-progress': { label: 'In Progress', classes: 'bg-blue-100 text-blue-800' },
+            upcoming: { label: 'Upcoming', classes: 'bg-gray-100 text-gray-700' },
         };
 
         const config = statusConfig[status];
-        return <Chip label={config.label} color={config.color} size="small" />;
+        return (
+            <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${config.classes}`}>
+                {config.label}
+            </span>
+        );
     };
 
     return (
-        <Box sx={{ minHeight: '100vh', bgcolor: 'background.default' }}>
-            <AppBar position="static">
-                <Toolbar>
-                    <IconButton color="inherit" onClick={() => navigate('/student/dashboard')}>
-                        <ArrowBack />
-                    </IconButton>
-                    <TimelineIcon sx={{ ml: 2, mr: 2 }} />
-                    <Typography variant="h6" fontWeight={700}>
-                        Career Timeline
-                    </Typography>
-                </Toolbar>
-            </AppBar>
+        <div className="min-h-screen bg-gray-50 text-gray-900">
+            <header className="bg-blue-600 text-white shadow-sm">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center gap-4">
+                    <button
+                        type="button"
+                        onClick={() => navigate('/student/dashboard')}
+                        className="p-2 rounded-full hover:bg-blue-700 transition cursor-pointer"
+                        aria-label="Back to dashboard"
+                    >
+                        <ArrowLeft className="w-5 h-5" />
+                    </button>
+                    <CalendarClock className="w-6 h-6" />
+                    <h1 className="text-lg sm:text-xl font-bold">Career Timeline</h1>
+                </div>
+            </header>
 
-            <Container maxWidth="md" sx={{ mt: 4, mb: 4 }}>
-                <Typography variant="h4" fontWeight={700} gutterBottom>
-                    Your Career Journey
-                </Typography>
-                <Typography variant="body1" color="text.secondary" sx={{ mb: 4 }}>
+            <main className="max-w-4xl mx-auto px-4 sm:px-6 py-8">
+                <h2 className="text-3xl font-bold text-gray-900 mb-1">Your Career Journey</h2>
+                <p className="text-gray-600 mb-10">
                     Track your progress and upcoming milestones
-                </Typography>
+                </p>
 
-                <MuiTimeline position="alternate">
-                    {milestones.map((milestone, index) => (
-                        <TimelineItem key={milestone.id}>
-                            <TimelineOppositeContent color="text.secondary">
-                                <Typography variant="body2" fontWeight={600}>
-                                    {milestone.date}
-                                </Typography>
-                            </TimelineOppositeContent>
-
-                            <TimelineSeparator>
-                                <TimelineDot color={milestone.color}>
-                                    {milestone.icon}
-                                </TimelineDot>
-                                {index < milestones.length - 1 && <TimelineConnector />}
-                            </TimelineSeparator>
-
-                            <TimelineContent>
-                                <Card
-                                    sx={{
-                                        opacity: milestone.status === 'upcoming' ? 0.7 : 1,
-                                        transition: 'all 0.3s ease',
-                                        '&:hover': {
-                                            transform: 'scale(1.02)',
-                                            boxShadow: 4,
-                                        },
-                                    }}
+                <div className="relative space-y-6">
+                    {milestones.map((milestone, index) => {
+                        const isEven = index % 2 === 0;
+                        return (
+                            <div
+                                key={milestone.id}
+                                className="relative grid grid-cols-[40px_1fr] md:grid-cols-[1fr_48px_1fr] items-start gap-4"
+                            >
+                                {/* Left Date / Card */}
+                                <div
+                                    className={`hidden md:flex pt-2 ${
+                                        isEven ? 'justify-end pr-4 text-right' : 'order-3 justify-start pl-4 text-left'
+                                    }`}
                                 >
-                                    <CardContent>
-                                        <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 1 }}>
-                                            <Typography variant="h6" fontWeight={600}>
+                                    <span className="text-sm font-semibold text-gray-500">
+                                        {milestone.date}
+                                    </span>
+                                </div>
+
+                                {/* Center Dot & Line */}
+                                <div className="relative flex flex-col items-center md:order-2 h-full">
+                                    <div
+                                        className={`w-10 h-10 rounded-full flex items-center justify-center shadow-sm z-10 shrink-0 ${milestone.dotBg}`}
+                                    >
+                                        {milestone.icon}
+                                    </div>
+                                    {index < milestones.length - 1 && (
+                                        <div className="w-0.5 bg-gray-300 flex-1 min-h-12 mt-2" />
+                                    )}
+                                </div>
+
+                                {/* Milestone Card */}
+                                <div
+                                    className={`${
+                                        isEven ? 'md:order-3' : 'md:order-1'
+                                    }`}
+                                >
+                                    <div
+                                        className={`bg-white rounded-2xl p-5 shadow-sm border border-gray-100 hover:scale-[1.02] hover:shadow-md transition-all duration-200 ${
+                                            milestone.status === 'upcoming' ? 'opacity-70' : ''
+                                        }`}
+                                    >
+                                        <p className="text-xs font-semibold text-gray-500 mb-1 md:hidden">
+                                            {milestone.date}
+                                        </p>
+                                        <div className="flex flex-wrap items-center gap-2 mb-1.5">
+                                            <h3 className="text-lg font-semibold text-gray-900">
                                                 {milestone.title}
-                                            </Typography>
+                                            </h3>
                                             {getStatusChip(milestone.status)}
-                                        </Stack>
-                                        <Typography variant="body2" color="text.secondary">
+                                        </div>
+                                        <p className="text-sm text-gray-600">
                                             {milestone.description}
-                                        </Typography>
-                                    </CardContent>
-                                </Card>
-                            </TimelineContent>
-                        </TimelineItem>
-                    ))}
-                </MuiTimeline>
-            </Container>
-        </Box>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        );
+                    })}
+                </div>
+            </main>
+        </div>
     );
 };
 

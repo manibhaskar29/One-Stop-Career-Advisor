@@ -1,32 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import {
-    Box,
-    Container,
-    Card,
-    CardContent,
-    Typography,
-    TextField,
-    Button,
-    Stepper,
-    Step,
-    StepLabel,
-    Stack,
-    Chip,
-    FormControl,
-    InputLabel,
-    Select,
-    MenuItem,
-    AppBar,
-    Toolbar,
-    IconButton,
-} from '@mui/material';
-import {
-    ArrowBack,
-    ArrowForward,
-    Save,
-    Person,
-} from '@mui/icons-material';
+import { ArrowLeft, ArrowRight, Save, User, Check } from 'lucide-react';
 
 const steps = ['Basic Info', 'Education', 'Interests & Skills'];
 
@@ -66,100 +40,125 @@ const ProfileSetup = () => {
         switch (step) {
             case 0:
                 return (
-                    <Stack spacing={3}>
-                        <TextField
-                            fullWidth
-                            label="Full Name"
-                            name="name"
-                            value={formData.name}
-                            onChange={handleChange}
-                        />
-                        <TextField
-                            fullWidth
-                            label="Email"
-                            name="email"
-                            type="email"
-                            value={formData.email}
-                            onChange={handleChange}
-                        />
-                        <TextField
-                            fullWidth
-                            label="Phone Number"
-                            name="phone"
-                            value={formData.phone}
-                            onChange={handleChange}
-                        />
-                    </Stack>
+                    <div className="space-y-5">
+                        <div>
+                            <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                                Full Name
+                            </label>
+                            <input
+                                name="name"
+                                value={formData.name}
+                                onChange={handleChange}
+                                className="w-full px-4 py-3 rounded-xl border border-gray-300 bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+                            />
+                        </div>
+                        <div>
+                            <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                                Email
+                            </label>
+                            <input
+                                name="email"
+                                type="email"
+                                value={formData.email}
+                                onChange={handleChange}
+                                className="w-full px-4 py-3 rounded-xl border border-gray-300 bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+                            />
+                        </div>
+                        <div>
+                            <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                                Phone Number
+                            </label>
+                            <input
+                                name="phone"
+                                value={formData.phone}
+                                onChange={handleChange}
+                                className="w-full px-4 py-3 rounded-xl border border-gray-300 bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+                            />
+                        </div>
+                    </div>
                 );
             case 1:
                 return (
-                    <Stack spacing={3}>
-                        <FormControl fullWidth>
-                            <InputLabel>Education Level</InputLabel>
-                            <Select
+                    <div className="space-y-5">
+                        <div>
+                            <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                                Education Level
+                            </label>
+                            <select
                                 name="education"
                                 value={formData.education}
                                 onChange={handleChange}
-                                label="Education Level"
+                                className="w-full px-4 py-3 rounded-xl border border-gray-300 bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
                             >
-                                <MenuItem value="high-school">High School</MenuItem>
-                                <MenuItem value="undergraduate">Undergraduate</MenuItem>
-                                <MenuItem value="graduate">Graduate</MenuItem>
-                            </Select>
-                        </FormControl>
-                        <TextField
-                            fullWidth
-                            label="Institution Name"
-                            name="institution"
-                            value={formData.institution}
-                            onChange={handleChange}
-                        />
-                        <TextField
-                            fullWidth
-                            label="Graduation Year"
-                            name="year"
-                            type="number"
-                            value={formData.year}
-                            onChange={handleChange}
-                        />
-                    </Stack>
+                                <option value="">Select education level</option>
+                                <option value="high-school">High School</option>
+                                <option value="undergraduate">Undergraduate</option>
+                                <option value="graduate">Graduate</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                                Institution Name
+                            </label>
+                            <input
+                                name="institution"
+                                value={formData.institution}
+                                onChange={handleChange}
+                                className="w-full px-4 py-3 rounded-xl border border-gray-300 bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+                            />
+                        </div>
+                        <div>
+                            <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                                Graduation Year
+                            </label>
+                            <input
+                                name="year"
+                                type="number"
+                                value={formData.year}
+                                onChange={handleChange}
+                                className="w-full px-4 py-3 rounded-xl border border-gray-300 bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+                            />
+                        </div>
+                    </div>
                 );
             case 2:
                 return (
-                    <Stack spacing={3}>
-                        <Box>
-                            <Typography variant="body1" gutterBottom fontWeight={600}>
+                    <div className="space-y-6">
+                        <div>
+                            <p className="text-base font-semibold text-gray-900 mb-3">
                                 Select Your Interests
-                            </Typography>
-                            <Stack direction="row" spacing={1} flexWrap="wrap" gap={1}>
+                            </p>
+                            <div className="flex flex-wrap gap-2">
                                 {['Technology', 'Healthcare', 'Business', 'Arts', 'Engineering', 'Science'].map((interest) => (
-                                    <Chip
+                                    <button
                                         key={interest}
-                                        label={interest}
-                                        onClick={() => { }}
-                                        color="primary"
-                                        variant="outlined"
-                                    />
+                                        type="button"
+                                        onClick={() => {}}
+                                        className="px-4 py-1.5 rounded-full text-sm font-medium border border-blue-600 text-blue-600 hover:bg-blue-50 transition cursor-pointer"
+                                    >
+                                        {interest}
+                                    </button>
                                 ))}
-                            </Stack>
-                        </Box>
-                        <Box>
-                            <Typography variant="body1" gutterBottom fontWeight={600}>
+                            </div>
+                        </div>
+                        <div>
+                            <p className="text-base font-semibold text-gray-900 mb-3">
                                 Select Your Skills
-                            </Typography>
-                            <Stack direction="row" spacing={1} flexWrap="wrap" gap={1}>
+                            </p>
+                            <div className="flex flex-wrap gap-2">
                                 {['Programming', 'Communication', 'Leadership', 'Problem Solving', 'Creativity', 'Analysis'].map((skill) => (
-                                    <Chip
+                                    <button
                                         key={skill}
-                                        label={skill}
-                                        onClick={() => { }}
-                                        color="secondary"
-                                        variant="outlined"
-                                    />
+                                        type="button"
+                                        onClick={() => {}}
+                                        className="px-4 py-1.5 rounded-full text-sm font-medium border border-purple-600 text-purple-600 hover:bg-purple-50 transition cursor-pointer"
+                                    >
+                                        {skill}
+                                    </button>
                                 ))}
-                            </Stack>
-                        </Box>
-                    </Stack>
+                            </div>
+                        </div>
+                    </div>
                 );
             default:
                 return null;
@@ -167,64 +166,96 @@ const ProfileSetup = () => {
     };
 
     return (
-        <Box sx={{ minHeight: '100vh', bgcolor: 'background.default' }}>
-            <AppBar position="static">
-                <Toolbar>
-                    <IconButton color="inherit" onClick={() => navigate('/student/dashboard')}>
-                        <ArrowBack />
-                    </IconButton>
-                    <Person sx={{ ml: 2, mr: 2 }} />
-                    <Typography variant="h6" fontWeight={700}>
-                        Profile Setup
-                    </Typography>
-                </Toolbar>
-            </AppBar>
+        <div className="min-h-screen bg-gray-50 text-gray-900">
+            <header className="bg-blue-600 text-white shadow-sm">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center gap-4">
+                    <button
+                        type="button"
+                        onClick={() => navigate('/student/dashboard')}
+                        className="p-2 rounded-full hover:bg-blue-700 transition cursor-pointer"
+                        aria-label="Back to dashboard"
+                    >
+                        <ArrowLeft className="w-5 h-5" />
+                    </button>
+                    <User className="w-6 h-6" />
+                    <h1 className="text-lg sm:text-xl font-bold">Profile Setup</h1>
+                </div>
+            </header>
 
-            <Container maxWidth="md" sx={{ mt: 4, mb: 4 }}>
-                <Card>
-                    <CardContent sx={{ p: 4 }}>
-                        <Stepper activeStep={activeStep} sx={{ mb: 4 }}>
-                            {steps.map((label) => (
-                                <Step key={label}>
-                                    <StepLabel>{label}</StepLabel>
-                                </Step>
-                            ))}
-                        </Stepper>
+            <main className="max-w-3xl mx-auto px-4 sm:px-6 py-8">
+                <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-8">
+                    {/* Stepper */}
+                    <div className="flex items-center justify-between mb-8">
+                        {steps.map((label, index) => {
+                            const isCompleted = index < activeStep;
+                            const isActive = index === activeStep;
+                            return (
+                                <div key={label} className="flex-1 flex items-center last:flex-none">
+                                    <div className="flex items-center gap-2.5">
+                                        <div
+                                            className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-semibold transition ${
+                                                isCompleted || isActive
+                                                    ? 'bg-blue-600 text-white'
+                                                    : 'bg-gray-200 text-gray-600'
+                                            }`}
+                                        >
+                                            {isCompleted ? <Check className="w-4 h-4" /> : index + 1}
+                                        </div>
+                                        <span
+                                            className={`text-sm font-medium hidden sm:inline ${
+                                                isActive ? 'text-gray-900 font-semibold' : 'text-gray-500'
+                                            }`}
+                                        >
+                                            {label}
+                                        </span>
+                                    </div>
+                                    {index < steps.length - 1 && (
+                                        <div
+                                            className={`flex-1 h-0.5 mx-3 ${
+                                                index < activeStep ? 'bg-blue-600' : 'bg-gray-200'
+                                            }`}
+                                        />
+                                    )}
+                                </div>
+                            );
+                        })}
+                    </div>
 
-                        <Box sx={{ mb: 4 }}>
-                            {renderStepContent(activeStep)}
-                        </Box>
+                    <div className="mb-8">{renderStepContent(activeStep)}</div>
 
-                        <Stack direction="row" spacing={2} justifyContent="flex-end">
-                            <Button
-                                disabled={activeStep === 0}
-                                onClick={handleBack}
-                                startIcon={<ArrowBack />}
+                    <div className="flex items-center justify-end gap-3">
+                        <button
+                            type="button"
+                            disabled={activeStep === 0}
+                            onClick={handleBack}
+                            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-medium text-gray-700 hover:bg-gray-100 disabled:opacity-40 disabled:pointer-events-none transition cursor-pointer"
+                        >
+                            <ArrowLeft className="w-4 h-4" />
+                            <span>Back</span>
+                        </button>
+                        {activeStep === steps.length - 1 ? (
+                            <button
+                                type="button"
+                                onClick={handleSave}
+                                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold transition cursor-pointer"
                             >
-                                Back
-                            </Button>
-                            {activeStep === steps.length - 1 ? (
-                                <Button
-                                    variant="contained"
-                                    onClick={handleSave}
-                                    startIcon={<Save />}
-                                >
-                                    Save Profile
-                                </Button>
-                            ) : (
-                                <Button
-                                    variant="contained"
-                                    onClick={handleNext}
-                                    endIcon={<ArrowForward />}
-                                >
-                                    Next
-                                </Button>
-                            )}
-                        </Stack>
-                    </CardContent>
-                </Card>
-            </Container>
-        </Box>
+                                <Save className="w-4 h-4" />
+                                <span>Save Profile</span>
+                            </button>
+                        ) : (
+                            <button
+                                type="button"
+                                onClick={handleNext}
+                                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold transition cursor-pointer"
+                            >
+                                <span>Next</span>
+                                <ArrowRight className="w-4 h-4" />
+                            </button>
+                        )}
+                    </div>
+                </div>
+            </main>
+        </div>
     );
 };
 

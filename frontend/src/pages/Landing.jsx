@@ -1,369 +1,181 @@
-import { Link as RouterLink } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import {
-    Box,
-    Container,
-    Typography,
-    Button,
-    Stack,
-    Grid,
-    Card,
-    CardContent,
-    Avatar,
-    AppBar,
-    Toolbar,
-} from '@mui/material';
-import {
-    Rocket as RocketIcon,
-    Psychology as PsychologyIcon,
-    School as SchoolIcon,
-    Timeline as TimelineIcon,
-    TrendingUp as TrendingUpIcon,
-    ArrowForward as ArrowForwardIcon,
-    Login as LoginIcon,
-    PersonAdd as PersonAddIcon,
-} from '@mui/icons-material';
-import { motion } from 'framer-motion';
-
-const MotionBox = motion.create(Box);
-const MotionCard = motion.create(Card);
+    Rocket,
+    Brain,
+    GraduationCap,
+    CalendarClock,
+    TrendingUp,
+    ArrowRight,
+    LogIn,
+    UserPlus,
+} from 'lucide-react';
 
 const Landing = () => {
     const features = [
         {
-            icon: <PsychologyIcon fontSize="large" />,
+            icon: <Brain className="w-8 h-8 text-white" />,
             title: 'Career Assessment',
             description: 'Take our comprehensive quiz to discover careers that match your interests and skills',
-            color: '#2563eb',
+            badgeBg: 'bg-blue-600 shadow-blue-600/30',
         },
         {
-            icon: <SchoolIcon fontSize="large" />,
+            icon: <GraduationCap className="w-8 h-8 text-white" />,
             title: 'College Directory',
             description: 'Explore thousands of colleges and find the perfect fit for your career goals',
-            color: '#9333ea',
+            badgeBg: 'bg-purple-600 shadow-purple-600/30',
         },
         {
-            icon: <TimelineIcon fontSize="large" />,
+            icon: <CalendarClock className="w-8 h-8 text-white" />,
             title: 'Career Timeline',
             description: 'Plan your journey with personalized milestones and track your progress',
-            color: '#10b981',
+            badgeBg: 'bg-emerald-500 shadow-emerald-500/30',
         },
         {
-            icon: <TrendingUpIcon fontSize="large" />,
+            icon: <TrendingUp className="w-8 h-8 text-white" />,
             title: 'Personalized Recommendations',
             description: 'Get AI-powered career suggestions based on your profile and preferences',
-            color: '#f59e0b',
+            badgeBg: 'bg-amber-500 shadow-amber-500/30',
         },
     ];
 
     return (
-        <Box>
+        <div className="min-h-screen flex flex-col bg-gray-50 text-gray-900">
             {/* Navbar */}
-            <AppBar position="static" elevation={0}>
-                <Toolbar>
-                    <Typography
-                        variant="h5"
-                        component="div"
-                        sx={{ flexGrow: 1, fontWeight: 700 }}
-                    >
+            <header className="bg-blue-600 text-white shadow-sm">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+                    <span className="text-xl sm:text-2xl font-bold tracking-tight">
                         One Stop Career Guide
-                    </Typography>
-                    <Stack direction="row" spacing={2}>
-                        <Button
-                            color="inherit"
-                            component={RouterLink}
+                    </span>
+                    <div className="flex items-center gap-3">
+                        <Link
                             to="/login"
-                            startIcon={<LoginIcon />}
+                            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg font-medium text-white hover:bg-blue-700 transition-colors"
                         >
-                            Login
-                        </Button>
-                        <Button
-                            variant="contained"
-                            sx={{
-                                bgcolor: 'white',
-                                color: 'primary.main',
-                                '&:hover': { bgcolor: 'grey.100' },
-                            }}
-                            component={RouterLink}
+                            <LogIn className="w-4 h-4" />
+                            <span>Login</span>
+                        </Link>
+                        <Link
                             to="/register"
-                            startIcon={<PersonAddIcon />}
+                            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg font-semibold bg-white text-blue-600 hover:bg-gray-100 transition-colors shadow-sm"
                         >
-                            Get Started
-                        </Button>
-                    </Stack>
-                </Toolbar>
-            </AppBar>
+                            <UserPlus className="w-4 h-4" />
+                            <span>Get Started</span>
+                        </Link>
+                    </div>
+                </div>
+            </header>
 
             {/* Hero Section */}
-            <Box
-                sx={{
-                    background: 'linear-gradient(135deg, #eff6ff 0%, #ffffff 40%, #faf5ff 100%)',
-                    position: 'relative',
-                    overflow: 'hidden',
-                    py: { xs: 8, md: 12 },
-                }}
-            >
-                {/* Animated Blobs */}
-                <MotionBox
-                    sx={{
-                        position: 'absolute',
-                        top: '10%',
-                        left: '5%',
-                        width: 400,
-                        height: 400,
-                        borderRadius: '50%',
-                        background: 'radial-gradient(circle, rgba(37,99,235,0.15) 0%, rgba(37,99,235,0.02) 70%)',
-                        filter: 'blur(60px)',
-                    }}
-                    animate={{
-                        x: [0, 50, 0],
-                        y: [0, -30, 0],
-                        scale: [1, 1.1, 1],
-                    }}
-                    transition={{
-                        duration: 8,
-                        repeat: Infinity,
-                        ease: 'easeInOut',
-                    }}
-                />
-                <MotionBox
-                    sx={{
-                        position: 'absolute',
-                        top: '20%',
-                        right: '5%',
-                        width: 350,
-                        height: 350,
-                        borderRadius: '50%',
-                        background: 'radial-gradient(circle, rgba(147,51,234,0.15) 0%, rgba(147,51,234,0.02) 70%)',
-                        filter: 'blur(60px)',
-                    }}
-                    animate={{
-                        x: [0, -40, 0],
-                        y: [0, 40, 0],
-                        scale: [1, 0.95, 1],
-                    }}
-                    transition={{
-                        duration: 9,
-                        repeat: Infinity,
-                        ease: 'easeInOut',
-                        delay: 1,
-                    }}
-                />
+            <section className="relative overflow-hidden bg-gradient-to-br from-blue-50 via-white to-purple-50 py-16 md:py-24">
+                <div className="pointer-events-none absolute top-[10%] left-[5%] w-96 h-96 rounded-full bg-blue-500/15 blur-3xl animate-blob" />
+                <div className="pointer-events-none absolute top-[20%] right-[5%] w-80 h-80 rounded-full bg-purple-500/15 blur-3xl animate-blob animation-delay-2000" />
 
-                <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 10 }}>
-                    <Grid container spacing={6} alignItems="center">
-                        <Grid item xs={12} md={6}>
-                            <MotionBox
-                                initial={{ opacity: 0, x: -50 }}
-                                animate={{ opacity: 1, x: 0 }}
-                                transition={{ duration: 0.7 }}
-                            >
-                                <Stack spacing={3}>
-                                    <Box>
-                                        <Typography
-                                            variant="h1"
-                                            sx={{
-                                                fontSize: { xs: '2.5rem', md: '3.5rem' },
-                                                fontWeight: 800,
-                                                background: 'linear-gradient(135deg, #2563eb 0%, #9333ea 100%)',
-                                                backgroundClip: 'text',
-                                                WebkitBackgroundClip: 'text',
-                                                WebkitTextFillColor: 'transparent',
-                                                mb: 2,
-                                            }}
-                                        >
-                                            Your Career Journey Starts Here
-                                        </Typography>
-                                        <Typography
-                                            variant="h5"
-                                            color="text.secondary"
-                                            sx={{ lineHeight: 1.6 }}
-                                        >
-                                            Discover your perfect career path with personalized assessments, college recommendations, and expert guidance.
-                                        </Typography>
-                                    </Box>
+                <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                        <div className="space-y-6 animate-fadeIn">
+                            <div>
+                                <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent mb-4">
+                                    Your Career Journey Starts Here
+                                </h1>
+                                <p className="text-lg sm:text-xl text-gray-600 leading-relaxed">
+                                    Discover your perfect career path with personalized assessments, college recommendations, and expert guidance.
+                                </p>
+                            </div>
 
-                                    <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
-                                        <Button
-                                            variant="contained"
-                                            size="large"
-                                            component={RouterLink}
-                                            to="/register"
-                                            endIcon={<ArrowForwardIcon />}
-                                            sx={{
-                                                px: 4,
-                                                py: 1.5,
-                                                fontSize: '1.1rem',
-                                                boxShadow: '0 4px 14px rgba(37, 99, 235, 0.4)',
-                                            }}
-                                        >
-                                            Get Started Free
-                                        </Button>
-
-                                    </Stack>
-
-                                    <Stack direction="row" spacing={4} sx={{ pt: 2 }}>
-                                        <Box>
-                                            <Typography variant="h4" fontWeight={700} color="primary.main">
-                                                10K+
-                                            </Typography>
-                                            <Typography variant="body2" color="text.secondary">
-                                                Students Guided
-                                            </Typography>
-                                        </Box>
-                                        <Box>
-                                            <Typography variant="h4" fontWeight={700} color="secondary.main">
-                                                500+
-                                            </Typography>
-                                            <Typography variant="body2" color="text.secondary">
-                                                Colleges Listed
-                                            </Typography>
-                                        </Box>
-                                        <Box>
-                                            <Typography variant="h4" fontWeight={700} color="success.main">
-                                                95%
-                                            </Typography>
-                                            <Typography variant="body2" color="text.secondary">
-                                                Success Rate
-                                            </Typography>
-                                        </Box>
-                                    </Stack>
-                                </Stack>
-                            </MotionBox>
-                        </Grid>
-
-                        <Grid item xs={12} md={6}>
-                            <MotionBox
-                                initial={{ opacity: 0, scale: 0.8 }}
-                                animate={{ opacity: 1, scale: 1 }}
-                                transition={{ duration: 0.7, delay: 0.2 }}
-                                sx={{ display: 'flex', justifyContent: 'center' }}
-                            >
-                                <Avatar
-                                    sx={{
-                                        width: { xs: 300, md: 400 },
-                                        height: { xs: 300, md: 400 },
-                                        background: 'linear-gradient(135deg, #2563eb 0%, #9333ea 100%)',
-                                        boxShadow: '0 20px 60px rgba(37, 99, 235, 0.3)',
-                                    }}
+                            <div className="flex flex-col sm:flex-row gap-4">
+                                <Link
+                                    to="/register"
+                                    className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-lg shadow-lg shadow-blue-600/30 transition-all hover:-translate-y-0.5"
                                 >
-                                    <RocketIcon sx={{ fontSize: { xs: 150, md: 200 } }} />
-                                </Avatar>
-                            </MotionBox>
-                        </Grid>
-                    </Grid>
-                </Container>
-            </Box>
+                                    <span>Get Started Free</span>
+                                    <ArrowRight className="w-5 h-5" />
+                                </Link>
+                            </div>
+
+                            <div className="flex flex-wrap gap-8 pt-4">
+                                <div>
+                                    <p className="text-3xl font-bold text-blue-600">10K+</p>
+                                    <p className="text-sm text-gray-500">Students Guided</p>
+                                </div>
+                                <div>
+                                    <p className="text-3xl font-bold text-purple-600">500+</p>
+                                    <p className="text-sm text-gray-500">Colleges Listed</p>
+                                </div>
+                                <div>
+                                    <p className="text-3xl font-bold text-emerald-600">95%</p>
+                                    <p className="text-sm text-gray-500">Success Rate</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="flex justify-center animate-scaleIn">
+                            <div className="w-72 h-72 md:w-96 md:h-96 rounded-full bg-gradient-to-br from-blue-600 to-purple-600 flex items-center justify-center shadow-2xl shadow-blue-600/30">
+                                <Rocket className="w-36 h-36 md:w-48 md:h-48 text-white" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
             {/* Features Section */}
-            <Container maxWidth="lg" sx={{ py: 10 }}>
-                <MotionBox
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.6 }}
-                    sx={{ textAlign: 'center', mb: 6 }}
-                >
-                    <Typography variant="h2" fontWeight={700} gutterBottom>
+            <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+                <div className="text-center mb-14">
+                    <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-3">
                         Everything You Need to Succeed
-                    </Typography>
-                    <Typography variant="h6" color="text.secondary">
+                    </h2>
+                    <p className="text-lg text-gray-600">
                         Powerful tools to help you make informed career decisions
-                    </Typography>
-                </MotionBox>
+                    </p>
+                </div>
 
-                <Grid container spacing={4}>
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
                     {features.map((feature, index) => (
-                        <Grid item xs={12} sm={6} md={3} key={index}>
-                            <MotionCard
-                                initial={{ opacity: 0, y: 30 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ duration: 0.5, delay: index * 0.1 }}
-                                whileHover={{ y: -8 }}
-                                sx={{
-                                    height: '100%',
-                                    textAlign: 'center',
-                                    cursor: 'pointer',
-                                }}
+                        <div
+                            key={index}
+                            className="bg-white rounded-2xl p-8 text-center border border-gray-100 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300"
+                        >
+                            <div
+                                className={`w-16 h-16 rounded-full mx-auto mb-4 flex items-center justify-center shadow-lg ${feature.badgeBg}`}
                             >
-                                <CardContent sx={{ p: 4 }}>
-                                    <Avatar
-                                        sx={{
-                                            width: 64,
-                                            height: 64,
-                                            bgcolor: feature.color,
-                                            margin: '0 auto 16px',
-                                            boxShadow: `0 4px 14px ${feature.color}40`,
-                                        }}
-                                    >
-                                        {feature.icon}
-                                    </Avatar>
-                                    <Typography variant="h6" fontWeight={600} gutterBottom>
-                                        {feature.title}
-                                    </Typography>
-                                    <Typography variant="body2" color="text.secondary">
-                                        {feature.description}
-                                    </Typography>
-                                </CardContent>
-                            </MotionCard>
-                        </Grid>
+                                {feature.icon}
+                            </div>
+                            <h3 className="text-lg font-semibold text-gray-900 mb-2">
+                                {feature.title}
+                            </h3>
+                            <p className="text-sm text-gray-600 leading-relaxed">
+                                {feature.description}
+                            </p>
+                        </div>
                     ))}
-                </Grid>
-            </Container>
+                </div>
+            </section>
 
             {/* CTA Section */}
-            <Box
-                sx={{
-                    background: 'linear-gradient(135deg, #2563eb 0%, #9333ea 100%)',
-                    py: 8,
-                    textAlign: 'center',
-                    color: 'white',
-                }}
-            >
-                <Container maxWidth="md">
-                    <MotionBox
-                        initial={{ opacity: 0, y: 30 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.6 }}
+            <section className="bg-gradient-to-r from-blue-600 to-purple-600 py-16 text-center text-white">
+                <div className="max-w-3xl mx-auto px-4">
+                    <h2 className="text-3xl sm:text-4xl font-bold mb-3">
+                        Ready to Start Your Journey?
+                    </h2>
+                    <p className="text-lg text-white/90 mb-8">
+                        Join thousands of students who have found their perfect career path
+                    </p>
+                    <Link
+                        to="/register"
+                        className="inline-flex items-center gap-2 px-10 py-4 rounded-xl bg-white text-blue-600 font-bold text-lg hover:bg-gray-100 transition-transform hover:scale-105 shadow-lg"
                     >
-                        <Typography variant="h3" fontWeight={700} gutterBottom>
-                            Ready to Start Your Journey?
-                        </Typography>
-                        <Typography variant="h6" sx={{ mb: 4, opacity: 0.9 }}>
-                            Join thousands of students who have found their perfect career path
-                        </Typography>
-                        <Button
-                            variant="contained"
-                            size="large"
-                            component={RouterLink}
-                            to="/register"
-                            sx={{
-                                bgcolor: 'white',
-                                color: 'primary.main',
-                                px: 6,
-                                py: 2,
-                                fontSize: '1.2rem',
-                                '&:hover': {
-                                    bgcolor: 'grey.100',
-                                    transform: 'scale(1.05)',
-                                },
-                            }}
-                            endIcon={<RocketIcon />}
-                        >
-                            Get Started Now
-                        </Button>
-                    </MotionBox>
-                </Container>
-            </Box>
+                        <span>Get Started Now</span>
+                        <Rocket className="w-5 h-5" />
+                    </Link>
+                </div>
+            </section>
 
             {/* Footer */}
-            <Box sx={{ bgcolor: 'grey.900', color: 'white', py: 4, textAlign: 'center' }}>
-                <Typography variant="body2">
+            <footer className="bg-gray-900 text-white py-8 text-center mt-auto">
+                <p className="text-sm text-gray-300">
                     © 2026 One Stop Career Guide. All rights reserved.
-                </Typography>
-            </Box>
-        </Box>
+                </p>
+            </footer>
+        </div>
     );
 };
 

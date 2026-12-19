@@ -1,21 +1,6 @@
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
-import {
-    Box,
-    Container,
-    AppBar,
-    Toolbar,
-    IconButton,
-    Typography,
-    TextField,
-    InputAdornment,
-} from '@mui/material';
-import {
-    ArrowBack,
-    School as SchoolIcon,
-    Search as SearchIcon,
-} from '@mui/icons-material';
-import { DataGrid } from '@mui/x-data-grid';
+import { ArrowLeft, School, Search, ArrowUpDown } from 'lucide-react';
 
 const colleges = [
     { id: 1, name: 'MIT', location: 'Cambridge, MA', ranking: 1, tuition: '$53,818', acceptance: '4%', type: 'Private' },
@@ -33,107 +18,130 @@ const colleges = [
 const CollegeDirectory = () => {
     const navigate = useNavigate();
     const [searchQuery, setSearchQuery] = useState('');
+    const [sortConfig, setSortConfig] = useState({ key: 'ranking', direction: 'asc' });
 
     const columns = [
-        {
-            field: 'ranking',
-            headerName: 'Rank',
-            width: 80,
-            align: 'center',
-            headerAlign: 'center',
-        },
-        {
-            field: 'name',
-            headerName: 'College Name',
-            width: 250,
-            renderCell: (params) => (
-                <Typography fontWeight={600}>{params.value}</Typography>
-            ),
-        },
-        {
-            field: 'location',
-            headerName: 'Location',
-            width: 200,
-        },
-        {
-            field: 'type',
-            headerName: 'Type',
-            width: 120,
-        },
-        {
-            field: 'tuition',
-            headerName: 'Tuition',
-            width: 130,
-        },
-        {
-            field: 'acceptance',
-            headerName: 'Acceptance Rate',
-            width: 150,
-        },
+        { key: 'ranking', label: 'Rank', align: 'text-center' },
+        { key: 'name', label: 'College Name', align: 'text-left' },
+        { key: 'location', label: 'Location', align: 'text-left' },
+        { key: 'type', label: 'Type', align: 'text-left' },
+        { key: 'tuition', label: 'Tuition', align: 'text-left' },
+        { key: 'acceptance', label: 'Acceptance Rate', align: 'text-left' },
     ];
 
-    const filteredColleges = colleges.filter((college) =>
-        college.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        college.location.toLowerCase().includes(searchQuery.toLowerCase())
-    );
+    const handleSort = (key) => {
+        setSortConfig((prev) => ({
+            key,
+            direction: prev.key === key && prev.direction === 'asc' ? 'desc' : 'asc',
+        }));
+    };
+
+    const filteredColleges = useMemo(() => {
+        const filtered = colleges.filter(
+            (college) =>
+                college.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                college.location.toLowerCase().includes(searchQuery.toLowerCase())
+        );
+
+        return [...filtered].sort((a, b) => {
+            const valA = a[sortConfig.key];
+            const valB = b[sortConfig.key];
+            const comparison =
+                typeof valA === 'number' && typeof valB === 'number'
+                    ? valA - valB
+                    : String(valA).localeCompare(String(valB), undefined, { numeric: true });
+            return sortConfig.direction === 'asc' ? comparison : -comparison;
+        });
+    }, [searchQuery, sortConfig]);
 
     return (
-        <Box sx={{ minHeight: '100vh', bgcolor: 'background.default' }}>
-            <AppBar position="static">
-                <Toolbar>
-                    <IconButton color="inherit" onClick={() => navigate('/student/dashboard')}>
-                        <ArrowBack />
-                    </IconButton>
-                    <SchoolIcon sx={{ ml: 2, mr: 2 }} />
-                    <Typography variant="h6" fontWeight={700}>
-                        College Directory
-                    </Typography>
-                </Toolbar>
-            </AppBar>
+        <div className="min-h-screen bg-gray-50 text-gray-900">
+            <header className="bg-blue-600 text-white shadow-sm">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center gap-4">
+                    <button
+                        type="button"
+                        onClick={() => navigate('/student/dashboard')}
+                        className="p-2 rounded-full hover:bg-blue-700 transition cursor-pointer"
+                        aria-label="Back to dashboard"
+                    >
+                        <ArrowLeft className="w-5 h-5" />
+                    </button>
+                    <School className="w-6 h-6" />
+                    <h1 className="text-lg sm:text-xl font-bold">College Directory</h1>
+                </div>
+            </header>
 
-            <Container maxWidth="lg" sx={{ mt: 4, mb: 4 }}>
-                <Typography variant="h4" fontWeight={700} gutterBottom>
-                    Explore Colleges
-                </Typography>
-                <Typography variant="body1" color="text.secondary" sx={{ mb: 4 }}>
+            <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                <h2 className="text-3xl font-bold text-gray-900 mb-1">Explore Colleges</h2>
+                <p className="text-gray-600 mb-6">
                     Search and compare top colleges to find your perfect fit
-                </Typography>
+                </p>
 
-                <TextField
-                    fullWidth
-                    placeholder="Search by college name or location..."
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    sx={{ mb: 3 }}
-                    InputProps={{
-                        startAdornment: (
-                            <InputAdornment position="start">
-                                <SearchIcon />
-                            </InputAdornment>
-                        ),
-                    }}
-                />
-
-                <Box sx={{ height: 600, width: '100%', bgcolor: 'white', borderRadius: 2 }}>
-                    <DataGrid
-                        rows={filteredColleges}
-                        columns={columns}
-                        pageSize={10}
-                        rowsPerPageOptions={[10, 25, 50]}
-                        disableSelectionOnClick
-                        sx={{
-                            border: 'none',
-                            '& .MuiDataGrid-cell:focus': {
-                                outline: 'none',
-                            },
-                            '& .MuiDataGrid-row:hover': {
-                                bgcolor: 'primary.50',
-                            },
-                        }}
+                <div className="relative mb-6">
+                    <Search className="w-5 h-5 text-gray-400 absolute left-4 top-1/2 -translate-y-1/2" />
+                    <input
+                        type="text"
+                        placeholder="Search by college name or location..."
+                        value={searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)}
+                        className="w-full pl-11 pr-4 py-3 rounded-xl border border-gray-300 bg-white text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
                     />
-                </Box>
-            </Container>
-        </Box>
+                </div>
+
+                <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+                    <div className="overflow-x-auto">
+                        <table className="w-full text-sm text-left">
+                            <thead className="bg-gray-50 border-b border-gray-200 text-gray-700">
+                                <tr>
+                                    {columns.map((col) => (
+                                        <th key={col.key} className={`px-6 py-4 font-semibold ${col.align}`}>
+                                            <button
+                                                type="button"
+                                                onClick={() => handleSort(col.key)}
+                                                className="inline-flex items-center gap-1.5 hover:text-blue-600 transition cursor-pointer"
+                                            >
+                                                <span>{col.label}</span>
+                                                <ArrowUpDown className="w-3.5 h-3.5 text-gray-400" />
+                                            </button>
+                                        </th>
+                                    ))}
+                                </tr>
+                            </thead>
+                            <tbody className="divide-y divide-gray-100">
+                                {filteredColleges.length === 0 ? (
+                                    <tr>
+                                        <td colSpan={6} className="px-6 py-12 text-center text-gray-500">
+                                            No colleges match your search.
+                                        </td>
+                                    </tr>
+                                ) : (
+                                    filteredColleges.map((college) => (
+                                        <tr
+                                            key={college.id}
+                                            className="hover:bg-blue-50/60 transition-colors"
+                                        >
+                                            <td className="px-6 py-4 text-center font-medium text-gray-700">
+                                                {college.ranking}
+                                            </td>
+                                            <td className="px-6 py-4 font-semibold text-gray-900">
+                                                {college.name}
+                                            </td>
+                                            <td className="px-6 py-4 text-gray-600">{college.location}</td>
+                                            <td className="px-6 py-4 text-gray-600">{college.type}</td>
+                                            <td className="px-6 py-4 text-gray-700">{college.tuition}</td>
+                                            <td className="px-6 py-4 text-gray-700">{college.acceptance}</td>
+                                        </tr>
+                                    ))
+                                )}
+                            </tbody>
+                        </table>
+                    </div>
+                    <div className="px-6 py-3 bg-gray-50 border-t border-gray-100 text-xs text-gray-500">
+                        Showing {filteredColleges.length} of {colleges.length} colleges
+                    </div>
+                </div>
+            </main>
+        </div>
     );
 };
 

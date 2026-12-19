@@ -1,46 +1,26 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
-    Box,
-    Container,
-    Card,
-    CardContent,
-    Typography,
-    Chip,
-    Stack,
-    AppBar,
-    Toolbar,
-    IconButton,
-    Grid,
-    Button,
-    LinearProgress,
-    Avatar,
-    Accordion,
-    AccordionSummary,
-    AccordionDetails,
-    Alert,
-} from '@mui/material';
-import {
-    ArrowBack,
-    Recommend as RecommendIcon,
-    Work,
+    ArrowLeft,
+    Sparkles,
     TrendingUp,
-    AttachMoney,
-    ExpandMore,
-    School,
-    Business,
-    Engineering,
-    LocalHospital,
+    IndianRupee,
+    ChevronDown,
+    GraduationCap,
+    Briefcase,
+    Wrench,
+    HeartPulse,
     Palette,
-    AccountBalance,
-    Science,
-} from '@mui/icons-material';
+    Landmark,
+    FlaskConical,
+    Info,
+} from 'lucide-react';
 
 // Career database for After 10th
 const careersAfter10th = [
     {
         category: 'Skill / Diploma / Polytechnic',
-        icon: <Engineering />,
+        icon: <Wrench className="w-5 h-5" />,
         careers: [
             { title: 'Electrician', duration: '6 months - 2 years', salary: '₹15K - ₹35K/month', demand: 'High' },
             { title: 'Fitter', duration: '1-2 years', salary: '₹12K - ₹30K/month', demand: 'High' },
@@ -56,7 +36,7 @@ const careersAfter10th = [
     },
     {
         category: 'IT / Digital',
-        icon: <Engineering />,
+        icon: <Wrench className="w-5 h-5" />,
         careers: [
             { title: 'Data Entry Operator', duration: '3-6 months', salary: '₹10K - ₹25K/month', demand: 'Medium' },
             { title: 'Computer Operator', duration: '6 months - 1 year', salary: '₹12K - ₹28K/month', demand: 'Medium' },
@@ -69,7 +49,7 @@ const careersAfter10th = [
     },
     {
         category: 'Healthcare Support',
-        icon: <LocalHospital />,
+        icon: <HeartPulse className="w-5 h-5" />,
         careers: [
             { title: 'Nursing Assistant', duration: '1-2 years', salary: '₹12K - ₹30K/month', demand: 'High' },
             { title: 'Lab Technician', duration: '2 years', salary: '₹15K - ₹35K/month', demand: 'High' },
@@ -80,7 +60,7 @@ const careersAfter10th = [
     },
     {
         category: 'Government / Defense',
-        icon: <AccountBalance />,
+        icon: <Landmark className="w-5 h-5" />,
         careers: [
             { title: 'Army Soldier', duration: '4 years commitment', salary: '₹21K - ₹69K/month', demand: 'High' },
             { title: 'Police Constable', duration: 'Varies by state', salary: '₹25K - ₹60K/month', demand: 'Medium' },
@@ -90,7 +70,7 @@ const careersAfter10th = [
     },
     {
         category: 'Entrepreneurship',
-        icon: <Business />,
+        icon: <Briefcase className="w-5 h-5" />,
         careers: [
             { title: 'Small Shop Owner', duration: 'Self-paced', salary: 'Depends on business', demand: 'High' },
             { title: 'Repair Services', duration: 'Skill based', salary: '₹20K - ₹60K/month', demand: 'High' },
@@ -104,7 +84,7 @@ const careersAfter10th = [
 const careersAfter12th = [
     {
         category: 'Science (MPC/PCM) - Engineering & Tech',
-        icon: <Engineering />,
+        icon: <Wrench className="w-5 h-5" />,
         stream: 'Science',
         careers: [
             { title: 'Software Engineer', degree: 'B.Tech CS', duration: '4 years', salary: '₹3.5L - ₹25L/year', demand: 'Very High' },
@@ -119,7 +99,7 @@ const careersAfter12th = [
     },
     {
         category: 'Science (MPC/PCM) - Core Science',
-        icon: <Science />,
+        icon: <FlaskConical className="w-5 h-5" />,
         stream: 'Science',
         careers: [
             { title: 'Physicist', degree: 'B.Sc + M.Sc Physics', duration: '5 years', salary: '₹3L - ₹15L/year', demand: 'Medium' },
@@ -132,7 +112,7 @@ const careersAfter12th = [
     },
     {
         category: 'Science (BiPC/PCB) - Medical',
-        icon: <LocalHospital />,
+        icon: <HeartPulse className="w-5 h-5" />,
         stream: 'Medical',
         careers: [
             { title: 'MBBS Doctor', degree: 'MBBS', duration: '5.5 years', salary: '₹6L - ₹50L/year', demand: 'Very High' },
@@ -146,7 +126,7 @@ const careersAfter12th = [
     },
     {
         category: 'Science (BiPC/PCB) - Allied Sciences',
-        icon: <Science />,
+        icon: <FlaskConical className="w-5 h-5" />,
         stream: 'Medical',
         careers: [
             { title: 'Biotechnology Specialist', degree: 'B.Tech/B.Sc Biotech', duration: '4 years', salary: '₹3L - ₹12L/year', demand: 'Medium' },
@@ -157,7 +137,7 @@ const careersAfter12th = [
     },
     {
         category: 'Commerce - Business & Finance',
-        icon: <Business />,
+        icon: <Briefcase className="w-5 h-5" />,
         stream: 'Commerce',
         careers: [
             { title: 'Chartered Accountant (CA)', degree: 'CA', duration: '4-5 years', salary: '₹6L - ₹50L/year', demand: 'Very High' },
@@ -173,7 +153,7 @@ const careersAfter12th = [
     },
     {
         category: 'Commerce - Government Jobs',
-        icon: <AccountBalance />,
+        icon: <Landmark className="w-5 h-5" />,
         stream: 'Commerce',
         careers: [
             { title: 'Banking Officer (IBPS PO)', degree: 'Any degree + exam', duration: '3 years + exam', salary: '₹4L - ₹15L/year', demand: 'Very High' },
@@ -183,7 +163,7 @@ const careersAfter12th = [
     },
     {
         category: 'Arts/Humanities - Public Sector',
-        icon: <AccountBalance />,
+        icon: <Landmark className="w-5 h-5" />,
         stream: 'Arts',
         careers: [
             { title: 'UPSC Civil Services (IAS/IPS)', degree: 'Any degree + UPSC', duration: '3 years + exam', salary: '₹7L - ₹25L/year', demand: 'Very High' },
@@ -194,7 +174,7 @@ const careersAfter12th = [
     },
     {
         category: 'Arts/Humanities - Creative',
-        icon: <Palette />,
+        icon: <Palette className="w-5 h-5" />,
         stream: 'Arts',
         careers: [
             { title: 'Journalist', degree: 'BA Journalism', duration: '3 years', salary: '₹2.5L - ₹15L/year', demand: 'Medium' },
@@ -207,7 +187,7 @@ const careersAfter12th = [
     },
     {
         category: 'Arts/Humanities - Academic & Legal',
-        icon: <School />,
+        icon: <GraduationCap className="w-5 h-5" />,
         stream: 'Arts',
         careers: [
             { title: 'Teacher', degree: 'BA/B.Sc + B.Ed', duration: '4 years', salary: '₹2.5L - ₹10L/year', demand: 'High' },
@@ -218,7 +198,7 @@ const careersAfter12th = [
     },
     {
         category: 'Vocational / Emerging (Any Stream)',
-        icon: <Engineering />,
+        icon: <Wrench className="w-5 h-5" />,
         stream: 'Any',
         careers: [
             { title: 'UI/UX Designer', degree: 'B.Des/Certification', duration: '6 months - 4 years', salary: '₹3L - ₹20L/year', demand: 'Very High' },
@@ -235,174 +215,164 @@ const careersAfter12th = [
 
 const Recommendations = () => {
     const navigate = useNavigate();
-    const [studentType, setStudentType] = useState('');
-    const [careersData, setCareersData] = useState([]);
+    const [studentType] = useState(() => localStorage.getItem('studentType') || 'after-12th');
+    const careersData = studentType === 'after-10th' ? careersAfter10th : careersAfter12th;
+    const [openCategories, setOpenCategories] = useState({ 0: true });
 
-    useEffect(() => {
-        // Get student type from localStorage
-        const type = localStorage.getItem('studentType');
-        setStudentType(type || 'after-12th');
+    const toggleCategory = (index) => {
+        setOpenCategories((prev) => ({
+            ...prev,
+            [index]: !prev[index],
+        }));
+    };
 
-        // Set careers based on student type
-        if (type === 'after-10th') {
-            setCareersData(careersAfter10th);
-        } else {
-            setCareersData(careersAfter12th);
-        }
-    }, []);
+    const getDemandBadgeClasses = (demand) => {
+        if (demand === 'Very High') return 'bg-emerald-100 text-emerald-800';
+        if (demand === 'High') return 'bg-blue-100 text-blue-800';
+        return 'bg-gray-100 text-gray-700';
+    };
 
     return (
-        <Box sx={{ minHeight: '100vh', bgcolor: 'background.default' }}>
-            <AppBar position="static">
-                <Toolbar>
-                    <IconButton color="inherit" onClick={() => navigate('/student/dashboard')}>
-                        <ArrowBack />
-                    </IconButton>
-                    <RecommendIcon sx={{ ml: 2, mr: 2 }} />
-                    <Typography variant="h6" fontWeight={700}>
-                        Career Recommendations
-                    </Typography>
-                </Toolbar>
-            </AppBar>
+        <div className="min-h-screen bg-gray-50 text-gray-900">
+            <header className="bg-blue-600 text-white shadow-sm">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center gap-4">
+                    <button
+                        type="button"
+                        onClick={() => navigate('/student/dashboard')}
+                        className="p-2 rounded-full hover:bg-blue-700 transition cursor-pointer"
+                        aria-label="Back to dashboard"
+                    >
+                        <ArrowLeft className="w-5 h-5" />
+                    </button>
+                    <Sparkles className="w-6 h-6" />
+                    <h1 className="text-lg sm:text-xl font-bold">Career Recommendations</h1>
+                </div>
+            </header>
 
-            <Container maxWidth="lg" sx={{ mt: 4, mb: 4 }}>
+            <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
                 {/* Header */}
-                <Box sx={{ mb: 4 }}>
-                    <Typography variant="h4" fontWeight={700} gutterBottom>
+                <div className="mb-8">
+                    <h2 className="text-3xl font-bold text-gray-900 mb-1">
                         {studentType === 'after-10th' ? 'Career Paths After 10th' : 'Career Paths After 12th'}
-                    </Typography>
-                    <Typography variant="body1" color="text.secondary">
+                    </h2>
+                    <p className="text-gray-600">
                         Comprehensive career options based on your profile and assessment
-                    </Typography>
-                    <Chip
-                        label={studentType === 'after-10th' ? 'After 10th Standard' : 'After 12th Standard'}
-                        color="primary"
-                        sx={{ mt: 2 }}
-                    />
-                </Box>
+                    </p>
+                    <span className="inline-block mt-3 px-3.5 py-1 rounded-full text-sm font-medium bg-blue-600 text-white">
+                        {studentType === 'after-10th' ? 'After 10th Standard' : 'After 12th Standard'}
+                    </span>
+                </div>
 
-                <Alert severity="info" sx={{ mb: 4 }}>
-                    <Typography variant="body2">
+                <div className="mb-8 flex items-start gap-3 rounded-xl border border-blue-200 bg-blue-50 px-4 py-3.5 text-sm text-blue-900">
+                    <Info className="w-5 h-5 shrink-0 mt-0.5 text-blue-600" />
+                    <p>
                         These recommendations are based on your quiz responses. Explore each category to find careers that match your interests, strengths, and goals.
-                    </Typography>
-                </Alert>
+                    </p>
+                </div>
 
                 {/* Career Categories */}
-                <Stack spacing={3}>
-                    {careersData.map((categoryData, catIndex) => (
-                        <Accordion key={catIndex} defaultExpanded={catIndex === 0}>
-                            <AccordionSummary expandIcon={<ExpandMore />}>
-                                <Stack direction="row" spacing={2} alignItems="center">
-                                    <Avatar sx={{ bgcolor: 'primary.main' }}>
-                                        {categoryData.icon}
-                                    </Avatar>
-                                    <Box>
-                                        <Typography variant="h6" fontWeight={600}>
-                                            {categoryData.category}
-                                        </Typography>
-                                        <Typography variant="caption" color="text.secondary">
-                                            {categoryData.careers.length} career options
-                                        </Typography>
-                                    </Box>
-                                </Stack>
-                            </AccordionSummary>
-                            <AccordionDetails>
-                                <Grid container spacing={2}>
-                                    {categoryData.careers.map((career, index) => (
-                                        <Grid item xs={12} md={6} key={index}>
-                                            <Card
-                                                variant="outlined"
-                                                sx={{
-                                                    transition: 'all 0.3s ease',
-                                                    '&:hover': {
-                                                        transform: 'translateY(-4px)',
-                                                        boxShadow: 4,
-                                                        borderColor: 'primary.main',
-                                                    },
-                                                }}
-                                            >
-                                                <CardContent>
-                                                    <Typography variant="h6" fontWeight={600} gutterBottom color="primary">
-                                                        {career.title}
-                                                    </Typography>
+                <div className="space-y-4">
+                    {careersData.map((categoryData, catIndex) => {
+                        const isOpen = Boolean(openCategories[catIndex]);
+                        return (
+                            <div
+                                key={catIndex}
+                                className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden"
+                            >
+                                <button
+                                    type="button"
+                                    onClick={() => toggleCategory(catIndex)}
+                                    className="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-gray-50 transition cursor-pointer"
+                                >
+                                    <div className="flex items-center gap-4">
+                                        <div className="w-10 h-10 rounded-full bg-blue-600 text-white flex items-center justify-center shrink-0">
+                                            {categoryData.icon}
+                                        </div>
+                                        <div>
+                                            <h3 className="text-lg font-semibold text-gray-900">
+                                                {categoryData.category}
+                                            </h3>
+                                            <p className="text-xs text-gray-500">
+                                                {categoryData.careers.length} career options
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <ChevronDown
+                                        className={`w-5 h-5 text-gray-500 transition-transform duration-200 ${
+                                            isOpen ? 'rotate-180' : ''
+                                        }`}
+                                    />
+                                </button>
 
-                                                    <Stack spacing={1}>
+                                {isOpen && (
+                                    <div className="px-6 pb-6 pt-2 border-t border-gray-100">
+                                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                            {categoryData.careers.map((career, index) => (
+                                                <div
+                                                    key={index}
+                                                    className="rounded-xl border border-gray-200 p-5 hover:-translate-y-1 hover:shadow-md hover:border-blue-500 transition-all duration-200 bg-white"
+                                                >
+                                                    <h4 className="text-lg font-semibold text-blue-600 mb-3">
+                                                        {career.title}
+                                                    </h4>
+
+                                                    <div className="space-y-2 text-sm text-gray-600">
                                                         {career.degree && (
-                                                            <Stack direction="row" spacing={1} alignItems="center">
-                                                                <School fontSize="small" color="action" />
-                                                                <Typography variant="body2" color="text.secondary">
-                                                                    <strong>Degree:</strong> {career.degree}
-                                                                </Typography>
-                                                            </Stack>
+                                                            <div className="flex items-center gap-2">
+                                                                <GraduationCap className="w-4 h-4 text-gray-400 shrink-0" />
+                                                                <span>
+                                                                    <strong className="text-gray-800">Degree:</strong> {career.degree}
+                                                                </span>
+                                                            </div>
                                                         )}
 
-                                                        <Stack direction="row" spacing={1} alignItems="center">
-                                                            <Typography variant="body2" color="text.secondary">
-                                                                <strong>Duration:</strong> {career.duration}
-                                                            </Typography>
-                                                        </Stack>
+                                                        <div>
+                                                            <strong className="text-gray-800">Duration:</strong> {career.duration}
+                                                        </div>
 
-                                                        <Stack direction="row" spacing={1} alignItems="center">
-                                                            <AttachMoney fontSize="small" color="success" />
-                                                            <Typography variant="body2" color="success.main">
-                                                                <strong>{career.salary}</strong>
-                                                            </Typography>
-                                                        </Stack>
+                                                        <div className="flex items-center gap-2 text-emerald-600 font-semibold">
+                                                            <IndianRupee className="w-4 h-4 shrink-0" />
+                                                            <span>{career.salary}</span>
+                                                        </div>
 
-                                                        <Stack direction="row" spacing={1} alignItems="center">
-                                                            <TrendingUp fontSize="small" color="primary" />
-                                                            <Chip
-                                                                label={`${career.demand} Demand`}
-                                                                size="small"
-                                                                color={
-                                                                    career.demand === 'Very High' ? 'success' :
-                                                                        career.demand === 'High' ? 'primary' :
-                                                                            'default'
-                                                                }
-                                                            />
-                                                        </Stack>
-                                                    </Stack>
-                                                </CardContent>
-                                            </Card>
-                                        </Grid>
-                                    ))}
-                                </Grid>
-                            </AccordionDetails>
-                        </Accordion>
-                    ))}
-                </Stack>
+                                                        <div className="flex items-center gap-2 pt-1">
+                                                            <TrendingUp className="w-4 h-4 text-blue-600 shrink-0" />
+                                                            <span
+                                                                className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${getDemandBadgeClasses(career.demand)}`}
+                                                            >
+                                                                {career.demand} Demand
+                                                            </span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </div>
+                                )}
+                            </div>
+                        );
+                    })}
+                </div>
 
                 {/* Next Steps */}
-                <Card sx={{ mt: 4, background: 'linear-gradient(135deg, #eff6ff 0%, #faf5ff 100%)' }}>
-                    <CardContent sx={{ p: 4 }}>
-                        <Typography variant="h5" fontWeight={700} gutterBottom>
-                            Next Steps
-                        </Typography>
-                        <Stack spacing={2}>
-                            <Typography variant="body1">
-                                - Explore colleges and institutions that offer courses for your chosen career
-                            </Typography>
-                            <Typography variant="body1">
-                                - Research entrance exams required for your target courses
-                            </Typography>
-                            <Typography variant="body1">
-                                - Connect with professionals in your field of interest
-                            </Typography>
-                            <Typography variant="body1">
-                                - Start building relevant skills through online courses or certifications
-                            </Typography>
-                        </Stack>
-                        <Button
-                            variant="contained"
-                            onClick={() => navigate('/student/colleges')}
-                            sx={{ mt: 3 }}
-                        >
-                            Browse Colleges
-                        </Button>
-                    </CardContent>
-                </Card>
-            </Container>
-        </Box>
+                <div className="mt-8 rounded-2xl bg-gradient-to-br from-blue-50 to-purple-50 border border-blue-100 p-8 shadow-sm">
+                    <h3 className="text-2xl font-bold text-gray-900 mb-4">Next Steps</h3>
+                    <div className="space-y-3 text-gray-700">
+                        <p>- Explore colleges and institutions that offer courses for your chosen career</p>
+                        <p>- Research entrance exams required for your target courses</p>
+                        <p>- Connect with professionals in your field of interest</p>
+                        <p>- Start building relevant skills through online courses or certifications</p>
+                    </div>
+                    <button
+                        type="button"
+                        onClick={() => navigate('/student/colleges')}
+                        className="mt-6 px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold transition cursor-pointer"
+                    >
+                        Browse Colleges
+                    </button>
+                </div>
+            </main>
+        </div>
     );
 };
 

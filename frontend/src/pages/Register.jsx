@@ -1,34 +1,16 @@
 import { useState } from 'react';
-import { Link as RouterLink, useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import {
-    Box,
-    Container,
-    Card,
-    CardContent,
-    TextField,
-    Button,
-    Typography,
-    Alert,
-    Link,
-    InputAdornment,
-    IconButton,
-    Stack,
-    Avatar,
-} from '@mui/material';
-import {
-    Email as EmailIcon,
-    Lock as LockIcon,
-    Person as PersonIcon,
-    Visibility,
-    VisibilityOff,
-    PersonAdd as PersonAddIcon,
-    Phone as PhoneIcon,
-} from '@mui/icons-material';
-import { motion } from 'framer-motion';
-
-const MotionCard = motion.create(Card);
-const MotionBox = motion.create(Box);
+    Mail,
+    Lock,
+    User,
+    Eye,
+    EyeOff,
+    UserPlus,
+    Phone,
+    AlertCircle,
+} from 'lucide-react';
 
 const Register = () => {
     const [formData, setFormData] = useState({
@@ -80,277 +62,169 @@ const Register = () => {
     };
 
     return (
-        <Box
-            sx={{
-                minHeight: '100vh',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                background: 'linear-gradient(135deg, #faf5ff 0%, #ffffff 50%, #eff6ff 100%)',
-                position: 'relative',
-                overflow: 'hidden',
-                py: 6,
-            }}
-        >
-            {/* Animated Background */}
-            <MotionBox
-                sx={{
-                    position: 'absolute',
-                    top: '15%',
-                    left: '10%',
-                    width: 250,
-                    height: 250,
-                    borderRadius: '50%',
-                    background: 'radial-gradient(circle, rgba(147,51,234,0.2) 0%, rgba(147,51,234,0.05) 70%)',
-                    filter: 'blur(40px)',
-                }}
-                animate={{
-                    x: [0, 40, 0],
-                    y: [0, -30, 0],
-                    scale: [1, 1.15, 1],
-                }}
-                transition={{
-                    duration: 8,
-                    repeat: Infinity,
-                    ease: 'easeInOut',
-                }}
-            />
+        <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-purple-50 via-white to-blue-50 relative overflow-hidden py-12 px-4">
+            {/* Background Blobs */}
+            <div className="pointer-events-none absolute top-[15%] left-[10%] w-64 h-64 rounded-full bg-purple-500/20 blur-3xl animate-blob" />
+            <div className="pointer-events-none absolute bottom-[15%] right-[10%] w-64 h-64 rounded-full bg-blue-500/15 blur-3xl animate-blob animation-delay-2000" />
 
-            <Container maxWidth="sm" sx={{ position: 'relative', zIndex: 10 }}>
-                <MotionBox
-                    initial={{ opacity: 0, y: -20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5 }}
-                    sx={{ textAlign: 'center', mb: 4 }}
-                >
-                    <Typography
-                        variant="h3"
-                        component={RouterLink}
+            <div className="relative z-10 w-full max-w-md">
+                <div className="text-center mb-8 animate-slideDown">
+                    <Link
                         to="/"
-                        sx={{
-                            fontWeight: 800,
-                            background: 'linear-gradient(135deg, #9333ea 0%, #2563eb 100%)',
-                            backgroundClip: 'text',
-                            WebkitBackgroundClip: 'text',
-                            WebkitTextFillColor: 'transparent',
-                            textDecoration: 'none',
-                            display: 'inline-block',
-                            transition: 'transform 0.3s ease',
-                            '&:hover': {
-                                transform: 'scale(1.05)',
-                            },
-                        }}
+                        className="inline-block text-3xl sm:text-4xl font-extrabold bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent transition-transform hover:scale-105"
                     >
                         One Stop Career Guide
-                    </Typography>
-                </MotionBox>
+                    </Link>
+                </div>
 
-                <MotionCard
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: 0.1 }}
-                    sx={{
-                        backdropFilter: 'blur(20px)',
-                        backgroundColor: 'rgba(255, 255, 255, 0.95)',
-                        boxShadow: '0 8px 32px rgba(0, 0, 0, 0.1)',
-                    }}
-                >
-                    <CardContent sx={{ p: 4 }}>
-                        <Box sx={{ display: 'flex', justifyContent: 'center', mb: 3 }}>
-                            <Avatar
-                                sx={{
-                                    width: 64,
-                                    height: 64,
-                                    background: 'linear-gradient(135deg, #9333ea 0%, #a855f7 100%)',
-                                    boxShadow: '0 4px 12px rgba(147, 51, 234, 0.3)',
-                                }}
-                            >
-                                <PersonAddIcon sx={{ fontSize: 32 }} />
-                            </Avatar>
-                        </Box>
+                <div className="bg-white/95 backdrop-blur-xl rounded-2xl shadow-xl border border-gray-100 p-8 animate-slideUp">
+                    <div className="flex justify-center mb-6">
+                        <div className="w-16 h-16 rounded-full bg-gradient-to-br from-purple-600 to-purple-500 flex items-center justify-center text-white shadow-lg shadow-purple-600/30">
+                            <UserPlus className="w-8 h-8" />
+                        </div>
+                    </div>
 
-                        <Typography variant="h4" align="center" gutterBottom fontWeight={700}>
-                            Create Account
-                        </Typography>
-                        <Typography variant="body2" align="center" color="text.secondary" sx={{ mb: 3 }}>
-                            Start your career journey today
-                        </Typography>
+                    <h1 className="text-2xl font-bold text-center text-gray-900 mb-1">
+                        Create Account
+                    </h1>
+                    <p className="text-sm text-center text-gray-500 mb-6">
+                        Start your career journey today
+                    </p>
 
-                        {error && (
-                            <MotionBox
-                                initial={{ opacity: 0, x: -20 }}
-                                animate={{ opacity: 1, x: 0 }}
-                                transition={{ duration: 0.3 }}
-                            >
-                                <Alert severity="error" sx={{ mb: 3 }}>
-                                    {error}
-                                </Alert>
-                            </MotionBox>
-                        )}
+                    {error && (
+                        <div className="mb-6 flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                            <AlertCircle className="w-5 h-5 shrink-0 mt-0.5 text-red-500" />
+                            <span>{error}</span>
+                        </div>
+                    )}
 
-                        <Box component="form" onSubmit={handleSubmit}>
-                            <Stack spacing={2.5}>
-                                <TextField
-                                    fullWidth
-                                    label="Full Name"
+                    <form onSubmit={handleSubmit} className="space-y-4">
+                        <div>
+                            <label className="block text-sm font-medium text-gray-700 mb-1">
+                                Full Name *
+                            </label>
+                            <div className="relative">
+                                <User className="w-5 h-5 text-purple-600 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                                <input
                                     name="name"
                                     value={formData.name}
                                     onChange={handleChange}
                                     required
-                                    InputProps={{
-                                        startAdornment: (
-                                            <InputAdornment position="start">
-                                                <PersonIcon color="secondary" />
-                                            </InputAdornment>
-                                        ),
-                                    }}
+                                    className="w-full pl-11 pr-4 py-2.5 rounded-xl border border-gray-300 bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition"
                                 />
+                            </div>
+                        </div>
 
-                                <TextField
-                                    fullWidth
-                                    label="Email Address"
+                        <div>
+                            <label className="block text-sm font-medium text-gray-700 mb-1">
+                                Email Address *
+                            </label>
+                            <div className="relative">
+                                <Mail className="w-5 h-5 text-purple-600 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                                <input
                                     name="email"
                                     type="email"
                                     value={formData.email}
                                     onChange={handleChange}
                                     required
-                                    InputProps={{
-                                        startAdornment: (
-                                            <InputAdornment position="start">
-                                                <EmailIcon color="secondary" />
-                                            </InputAdornment>
-                                        ),
-                                    }}
+                                    className="w-full pl-11 pr-4 py-2.5 rounded-xl border border-gray-300 bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition"
                                 />
+                            </div>
+                        </div>
 
-                                <TextField
-                                    fullWidth
-                                    label="Phone Number"
+                        <div>
+                            <label className="block text-sm font-medium text-gray-700 mb-1">
+                                Phone Number
+                            </label>
+                            <div className="relative">
+                                <Phone className="w-5 h-5 text-purple-600 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                                <input
                                     name="phone"
                                     value={formData.phone}
                                     onChange={handleChange}
-                                    InputProps={{
-                                        startAdornment: (
-                                            <InputAdornment position="start">
-                                                <PhoneIcon color="secondary" />
-                                            </InputAdornment>
-                                        ),
-                                    }}
+                                    className="w-full pl-11 pr-4 py-2.5 rounded-xl border border-gray-300 bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition"
                                 />
+                            </div>
+                        </div>
 
-
-
-                                <TextField
-                                    fullWidth
-                                    label="Password"
+                        <div>
+                            <label className="block text-sm font-medium text-gray-700 mb-1">
+                                Password *
+                            </label>
+                            <div className="relative">
+                                <Lock className="w-5 h-5 text-purple-600 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                                <input
                                     name="password"
                                     type={showPassword ? 'text' : 'password'}
                                     value={formData.password}
                                     onChange={handleChange}
                                     required
-                                    InputProps={{
-                                        startAdornment: (
-                                            <InputAdornment position="start">
-                                                <LockIcon color="secondary" />
-                                            </InputAdornment>
-                                        ),
-                                        endAdornment: (
-                                            <InputAdornment position="end">
-                                                <IconButton
-                                                    onClick={() => setShowPassword(!showPassword)}
-                                                    edge="end"
-                                                >
-                                                    {showPassword ? <VisibilityOff /> : <Visibility />}
-                                                </IconButton>
-                                            </InputAdornment>
-                                        ),
-                                    }}
+                                    className="w-full pl-11 pr-11 py-2.5 rounded-xl border border-gray-300 bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition"
                                 />
+                                <button
+                                    type="button"
+                                    onClick={() => setShowPassword(!showPassword)}
+                                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700"
+                                    aria-label={showPassword ? 'Hide password' : 'Show password'}
+                                >
+                                    {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                                </button>
+                            </div>
+                        </div>
 
-                                <TextField
-                                    fullWidth
-                                    label="Confirm Password"
+                        <div>
+                            <label className="block text-sm font-medium text-gray-700 mb-1">
+                                Confirm Password *
+                            </label>
+                            <div className="relative">
+                                <Lock className="w-5 h-5 text-purple-600 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                                <input
                                     name="confirmPassword"
                                     type={showConfirmPassword ? 'text' : 'password'}
                                     value={formData.confirmPassword}
                                     onChange={handleChange}
                                     required
-                                    InputProps={{
-                                        startAdornment: (
-                                            <InputAdornment position="start">
-                                                <LockIcon color="secondary" />
-                                            </InputAdornment>
-                                        ),
-                                        endAdornment: (
-                                            <InputAdornment position="end">
-                                                <IconButton
-                                                    onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                                                    edge="end"
-                                                >
-                                                    {showConfirmPassword ? <VisibilityOff /> : <Visibility />}
-                                                </IconButton>
-                                            </InputAdornment>
-                                        ),
-                                    }}
+                                    className="w-full pl-11 pr-11 py-2.5 rounded-xl border border-gray-300 bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition"
                                 />
-
-                                <Button
-                                    type="submit"
-                                    variant="contained"
-                                    color="secondary"
-                                    size="large"
-                                    fullWidth
-                                    disabled={loading}
-                                    startIcon={!loading && <PersonAddIcon />}
-                                    sx={{
-                                        py: 1.5,
-                                        fontSize: '1.1rem',
-                                        boxShadow: '0 4px 14px rgba(147, 51, 234, 0.4)',
-                                    }}
+                                <button
+                                    type="button"
+                                    onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700"
+                                    aria-label={showConfirmPassword ? 'Hide password' : 'Show password'}
                                 >
-                                    {loading ? 'Creating Account...' : 'Create Account'}
-                                </Button>
-                            </Stack>
-                        </Box>
+                                    {showConfirmPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                                </button>
+                            </div>
+                        </div>
 
-                        <Box sx={{ mt: 3, textAlign: 'center' }}>
-                            <Typography variant="body2" color="text.secondary">
-                                Already have an account?{' '}
-                                <Link component={RouterLink} to="/login" fontWeight={600}>
-                                    Sign in
-                                </Link>
-                            </Typography>
-                        </Box>
-                    </CardContent>
-                </MotionCard>
+                        <button
+                            type="submit"
+                            disabled={loading}
+                            className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl bg-purple-600 hover:bg-purple-700 disabled:bg-purple-400 text-white font-semibold text-base shadow-lg shadow-purple-600/30 transition cursor-pointer mt-2"
+                        >
+                            {!loading && <UserPlus className="w-5 h-5" />}
+                            <span>{loading ? 'Creating Account...' : 'Create Account'}</span>
+                        </button>
+                    </form>
 
-                <MotionBox
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ duration: 0.5, delay: 0.3 }}
-                    sx={{ textAlign: 'center', mt: 3 }}
-                >
+                    <div className="mt-6 text-center text-sm text-gray-600">
+                        Already have an account?{' '}
+                        <Link to="/login" className="font-semibold text-purple-600 hover:text-purple-700 hover:underline">
+                            Sign in
+                        </Link>
+                    </div>
+                </div>
+
+                <div className="text-center mt-6">
                     <Link
-                        component={RouterLink}
                         to="/"
-                        sx={{
-                            display: 'inline-flex',
-                            alignItems: 'center',
-                            gap: 1,
-                            fontWeight: 600,
-                            textDecoration: 'none',
-                            color: 'secondary.main',
-                            '&:hover': {
-                                gap: 1.5,
-                            },
-                            transition: 'gap 0.3s ease',
-                        }}
+                        className="inline-flex items-center gap-1.5 font-semibold text-purple-600 hover:text-purple-700 transition-all hover:gap-2.5"
                     >
                         ← Back to Home
                     </Link>
-                </MotionBox>
-            </Container>
-        </Box>
+                </div>
+            </div>
+        </div>
     );
 };
 
